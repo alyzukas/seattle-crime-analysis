@@ -7803,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="DATA-5310-Final-Project-%E2%80%94-Crime-Around-the-World-(UNODC-and-World-Bank)">DATA 5310 Final Project — Crime Around the World (UNODC and World Bank)<a class="anchor-link" href="#DATA-5310-Final-Project-%E2%80%94-Crime-Around-the-World-(UNODC-and-World-Bank)">¶</a></h1><p><strong>Final project: world component (data, cleaning, analysis and figures)</strong></p>
-<p><strong>Group theme:</strong> crime, at three scales, one per group member: Seattle, the United States, and the world. This notebook is the world component. It uses United Nations (UNODC) data on intentional homicide, on violent and sexual crime, and on property crime, by country, with World Bank indicators as the supporting source.</p>
+<p><strong>Group theme:</strong> crime, at three scales: Seattle, the United States, and the world. This notebook is the world or international component. It uses United Nations (UNODC) data on intentional homicide, on violent and sexual crime, and on property crime, by country, with World Bank indicators as the supporting source.</p>
 <p>Only the international data are loaded here. Because the group's other two scales are Seattle and the United States, the notebook also compares the United States with eight other large high-income countries in section 6.</p>
 <p><strong>Years analyzed: 2010–2024.</strong> The group agreed that all three parts of the project use this window, so that the Seattle, United States and world data cover the same period and match each other (section 5).</p>
 <p><strong>Questions this notebook is built to answer</strong></p>
@@ -7812,15 +7812,16 @@ a.anchor-link {
 <li>Has the United States followed the same trend as those countries since 2010?</li>
 <li>Do national income and inequality relate to homicide, and where does the United States sit?</li>
 <li>Is the mix of property and violent crime in the United States unusual?</li>
+<li>How has homicide changed across the world's regions since 2010, and where does the United States sit?</li>
 </ol>
 <p><strong>Contents</strong></p>
 <ol>
-<li>Load, sample, and describe the data (three UNODC files and one World Bank file)</li>
-<li>Challenges and details to be aware of</li>
+<li>Load, sample, and describe the data</li>
+<li>Challenges and details</li>
 <li>Cleaning</li>
 <li>Merging homicide with the violent-crime offenses (then property crime and World Bank indicators)</li>
 <li>Coverage: which countries and years can we compare? (and exploratory plots across all countries, 5a)</li>
-<li>The United States among its peer countries: design trials and final figures for Viz 1–5 (and saving the report figures, 6a)</li>
+<li>Final figures: the United States among its peers (Viz 1–5) and the world by region (Viz 6), each with its design trials (and saving the figures, 6a)</li>
 <li>Summary</li>
 <li>Visualization design notes</li>
 <li>References</li>
@@ -7910,7 +7911,7 @@ World Bank indicators: (19950, 6)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The three UNODC files come from the <strong>United Nations Office on Drugs and Crime (UNODC)</strong>, data portal <a href="https://data.unodc.org">https://data.unodc.org</a>. National authorities report to UNODC through the annual Crime Trends Survey (CTS).</p>
+<p>The three UNODC files come from the United Nations Office on Drugs and Crime (UNODC), data portal <a href="https://data.unodc.org">https://data.unodc.org</a>. National authorities report to UNODC through the annual Crime Trends Survey (CTS).</p>
 <table>
 <thead>
 <tr>
@@ -7942,7 +7943,6 @@ World Bank indicators: (19950, 6)
 </tr>
 </tbody>
 </table>
-<p>Contact on the UNODC files: <code>unodc-stats@un.org</code>.</p>
 <p>Full citations are listed under References at the end of the notebook.</p>
 </div>
 </div>
@@ -8668,7 +8668,7 @@ by situational context -&gt; ['Organized criminal groups or gangs', 'Other crimi
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Same structure as the violent file (same 13 columns), so the two can be joined on <code>Iso3_code</code>/<code>Country</code> and <code>Year</code>. For this project the key indicator is Victims of intentional homicide, <code>Dimension == "Total"</code>, <code>Sex == "Total"</code>: one row = country × year × unit. The other dimensions parse the same victims by how (e.g. firearm), by whom (relationship) and why (situational context).</p>
+<p>Same structure as the violent file (same 13 columns), so the two can be joined on <code>Iso3_code</code>/<code>Country</code> and <code>Year</code>. For this project the key indicator is Victims of intentional homicide, <code>Dimension == "Total"</code>, <code>Sex == "Total"</code>: one row = country × year × unit. The other dimensions parse the same victims by how (e.g. firearm), by whom (relationship) and why (situational context). The workbook's second sheet, <code>data_cts_homicide_reg_estimates</code>, holds UNODC's own estimates for the world regions and the world (counts and rates, 2000–2024), which fill in countries that do not report; it is used only for Viz 6.</p>
 </div>
 </div>
 </div>
@@ -9360,7 +9360,7 @@ by situational context -&gt; ['Organized criminal groups or gangs', 'Other crimi
 <li>Describing the peer countries (section 6): income and inequality show how alike the United States and its peers are. Population is used to check the population implied by UNODC's counts and rates (section 4b).</li>
 </ol>
 <p>This is the "core data set plus supporting source" arrangement the assignment describes: UNODC is the core, the World Bank file is the one supporting source, and they join on the ISO country code and year.</p>
-<p><code>code/fetch_worldbank.py</code>. The World Bank does not offer these three series as ready-made files to download. Its bulk download is the entire indicator database (about 1,500 series), and its website tool exports only what you select by hand. The script is the repeatable version of that hand selection: it asks the World Bank's public API for each of the three indicator codes (all countries, 2000–2024) and stacks the answers into one CSV. It does not filter, fill or recalculate anything, so every value is exactly as the World Bank publishes it; the only thing added is the short <code>indicator</code> name.</p>
+<p><code>code/fetch_worldbank.py</code>. The World Bank does not offer these three series as ready-made files to download. Its bulk download is the entire indicator database (about 1,500 series), and its website tool exports only what you select by hand. For example, adding another indicator, such as unemployment, means requesting another series. The script is the repeatable version of that hand selection: it asks the World Bank's public API for each of the three indicator codes (all countries, 2000–2024) and stacks the answers into one CSV. It does not filter, fill or recalculate anything, so every value is exactly as the World Bank publishes it; the only thing added is the short <code>indicator</code> name.</p>
 <p>Some issues to be aware of: aggregates (World, regions, income groups) are in the file and do not match any UNODC country in the merge; UNODC's three UK nations each receive the UK-wide value; a few territories UNODC reports have no World Bank entry (section 4b).</p>
 </div>
 </div>
@@ -9375,10 +9375,10 @@ by situational context -&gt; ['Organized criminal groups or gangs', 'Other crimi
 <h2 id="2.-Challenges-and-details-to-be-aware-of">2. Challenges and details to be aware of<a class="anchor-link" href="#2.-Challenges-and-details-to-be-aware-of">¶</a></h2><ol>
 <li><strong>Counts and rates are stacked in one <code>VALUE</code> column</strong> in both files. Any summary must filter <code>Unit of measurement</code> first. We compare countries using rates per 100,000.</li>
 <li><strong>Overlapping categories.</strong> Parent/child pairs (<code>Sexual violence</code> vs <code>Sexual violence: Rape</code>; homicide <code>Firearms or explosives</code> vs <code>... - firearms</code>; <code>Intimate partner or family member</code> vs <code>: Intimate partner</code>) would double count if summed. We use top-level categories for totals and shares.</li>
-<li><strong>Homicide is far better measured than other violence.</strong> It is defined and recorded fairly consistently and is hard to hide. Assault, rape and robbery depend heavily on legal definitions and on whether victims report to the police, so a high recorded rate might mean better reporting as opposed to more violence.</li>
+<li><strong>Homicide is far better measured than other violence.</strong> It is defined and recorded more consistently than other offenses and is hard to hide. Assault, rape and robbery depend heavily on legal definitions and on whether victims report to the police, so a high recorded rate might mean better reporting as opposed to more violence.</li>
 <li><strong>Uneven coverage.</strong> Homicide rates are available for roughly 120–165 countries a year; the violent-offense categories for far fewer, with some starting only in 2010–2014. 2023–2024 are partial in both files.</li>
 <li><strong>Age groups in the homicide file.</strong> Unlike the violent file, many homicide rows are split by age group (0-9, 10-14, ..., 60+), and rate rows are sparser than count rows. Always filter <code>Age == "Total"</code> (and the right <code>Dimension</code>/<code>Sex</code>), otherwise totals are double counted. Missing victim rates can sometimes be recovered from counts if a population is known (tried in section 3).</li>
-<li><strong>Jurisdictions are not always countries.</strong> The UK is split into England &amp; Wales, Scotland and Northern Ireland; Iraq has "Iraq", "Central Iraq" and "Kurdistan Region"; Hong Kong, Macao, Puerto Rico, Kosovo, Palestine, the Holy See also appear. Overlapping entries (like Iraq) can duplicate a country in a merge.</li>
+<li><strong>Jurisdictions are not always countries.</strong> The UK is split into England &amp; Wales, Scotland and Northern Ireland; Iraq has "Iraq", "Central Iraq" and "Kurdistan Region"; Hong Kong, Macao, Puerto Rico, Kosovo, Palestine, the Holy See also appear. Overlapping entries (like Iraq) can duplicate a country in a merge. This makes country-by-country comparisons somewhat difficult to manage.</li>
 <li><strong>Small populations give volatile rates</strong> (small island states, Liechtenstein, Monaco): a handful of events can double a rate.</li>
 <li><strong>Mixed <code>Source</code> values</strong> (<code>CTS</code>, <code>CTS/NGO</code>, <code>CTS/MoI</code>, <code>GSH 2023 Revision/CTS</code>, ...) — some figures are UNODC revisions rather than direct country reports.</li>
 <li><strong>Categories will need mapping across the three scales.</strong> UNODC homicide is directly comparable with city and national homicide counts, but assault, robbery, rape and theft definitions will have to be matched by hand when the group combines its data.</li>
@@ -10189,8 +10189,7 @@ Length: 84, dtype: str</pre>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">prop_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"burglary_rate"</span><span class="p">,</span> <span class="s2">"theft_rate"</span><span class="p">,</span> <span class="s2">"vehicle_theft_rate"</span><span class="p">,</span> <span class="s2">"property_rate"</span><span class="p">]</span>
-<span class="k">assert</span> <span class="ow">not</span> <span class="n">prop_cy</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">assert</span> <span class="ow">not</span> <span class="n">prop_cy</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
 <span class="n">n_before</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">panel_all</span><span class="p">)</span>
 <span class="n">panel_all</span> <span class="o">=</span> <span class="n">panel_all</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">prop_cy</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">keys</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">indicator</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">panel_all</span><span class="p">)</span> <span class="o">==</span> <span class="n">n_before</span>
@@ -10310,7 +10309,7 @@ Length: 84, dtype: str</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="4b.-Adding-World-Bank-socioeconomic-indicators">4b. Adding World Bank socioeconomic indicators<a class="anchor-link" href="#4b.-Adding-World-Bank-socioeconomic-indicators">¶</a></h3><p>The World Bank file (described in section 1e) is pivoted to one row per country-year and left-joined to the panel on ISO code and year.</p>
-<p>GDP per capita (PPP) and the Gini index describe income and inequality. Total population is used to check the population implied by UNODC's counts and rates.</p>
+<p>GDP per capita (PPP) and the Gini index (how unequally income is spread across a country's population: 0 means everyone has the same income, 100 means one person has it all) describe income and inequality. Total population is used to check the population implied by UNODC's counts and rates.</p>
 <p>Details to be aware of: Gini is only measured in some years for some countries; UNODC reports the three UK nations separately, so each gets the UK-wide World Bank value; Iraq's sub-entries, several overseas territories (e.g. Guadeloupe, Martinique, Réunion) and the Holy See have no World Bank match.</p>
 </div>
 </div>
@@ -10356,13 +10355,7 @@ indicator
 gdp_pc_ppp    0.92
 gini          0.28
 population    1.00
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
+
 jurisdictions with no World Bank match: ['Anguilla', 'Cook Islands', 'French Guiana', 'Guadeloupe', 'Holy See', 'Iraq (Central Iraq)', 'Iraq (Kurdistan Region)', 'Martinique', 'Mayotte', 'Montserrat', 'Réunion', 'Saint Helena', 'Saint Pierre and Miquelon']
 rows with GDP: 93% | with Gini: 46%
 </pre>
@@ -10407,7 +10400,7 @@ rows with GDP: 93% | with Gini: 46%
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Coverage:-which-countries-and-years-can-we-compare?">5. Coverage: which countries and years can we compare?<a class="anchor-link" href="#5.-Coverage:-which-countries-and-years-can-we-compare?">¶</a></h2><p><strong>Analysis window: 2010–2024.</strong> Our group agreed that all three parts of the project (Seattle, United States, world) will use the years 2010–2024, so that the data at the three scales cover the same period and can be compared directly. The UNODC files run 2003–2024, so they cover the whole window; earlier years stay in the source tables but are not analyzed. This section checks how many countries have enough data inside the window, and how complete the most recent years are.</p>
+<h2 id="5.-Coverage:-which-countries-and-years-can-we-compare?">5. Coverage: which countries and years can we compare?<a class="anchor-link" href="#5.-Coverage:-which-countries-and-years-can-we-compare?">¶</a></h2><p><strong>Analysis window: 2010–2024.</strong> Our group agreed that all three parts of the project (Seattle, United States, world) will use the years 2010–2024, so that the data at the three scales cover the same period and can be compared directly. The UNODC files run 2003–2024, so they cover the whole window; earlier years are kept in the source tables but are not analyzed in this study. This section checks how many countries have enough data inside the window, and how complete the most recent years are.</p>
 </div>
 </div>
 </div>
@@ -10441,23 +10434,23 @@ rows with GDP: 93% | with Gini: 46%
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-3d7196ea152248c688a01b14631040c5.vega-embed {
+  #altair-viz-60e022a36f57422bade85b06ad35eed8.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-3d7196ea152248c688a01b14631040c5.vega-embed details,
-  #altair-viz-3d7196ea152248c688a01b14631040c5.vega-embed details summary {
+  #altair-viz-60e022a36f57422bade85b06ad35eed8.vega-embed details,
+  #altair-viz-60e022a36f57422bade85b06ad35eed8.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-3d7196ea152248c688a01b14631040c5"></div>
+<div id="altair-viz-60e022a36f57422bade85b06ad35eed8"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-3d7196ea152248c688a01b14631040c5") {
-      outputDiv = document.getElementById("altair-viz-3d7196ea152248c688a01b14631040c5");
+    if (outputDiv.id !== "altair-viz-60e022a36f57422bade85b06ad35eed8") {
+      outputDiv = document.getElementById("altair-viz-60e022a36f57422bade85b06ad35eed8");
     }
 
     const paths = {
@@ -10683,23 +10676,23 @@ rows with GDP: 93% | with Gini: 46%
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[23]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-bf1b3e615cbe43fb8e7fa6617ea6e1c9.vega-embed {
+  #altair-viz-30d78e090815459e8ebb2bb3491730f6.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-bf1b3e615cbe43fb8e7fa6617ea6e1c9.vega-embed details,
-  #altair-viz-bf1b3e615cbe43fb8e7fa6617ea6e1c9.vega-embed details summary {
+  #altair-viz-30d78e090815459e8ebb2bb3491730f6.vega-embed details,
+  #altair-viz-30d78e090815459e8ebb2bb3491730f6.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-bf1b3e615cbe43fb8e7fa6617ea6e1c9"></div>
+<div id="altair-viz-30d78e090815459e8ebb2bb3491730f6"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-bf1b3e615cbe43fb8e7fa6617ea6e1c9") {
-      outputDiv = document.getElementById("altair-viz-bf1b3e615cbe43fb8e7fa6617ea6e1c9");
+    if (outputDiv.id !== "altair-viz-30d78e090815459e8ebb2bb3491730f6") {
+      outputDiv = document.getElementById("altair-viz-30d78e090815459e8ebb2bb3491730f6");
     }
 
     const paths = {
@@ -10871,23 +10864,23 @@ Oceania      4
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-0817d6e16542439fba21ca6077b5bb7c.vega-embed {
+  #altair-viz-b4107f0082484ada99e25f49a5454802.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-0817d6e16542439fba21ca6077b5bb7c.vega-embed details,
-  #altair-viz-0817d6e16542439fba21ca6077b5bb7c.vega-embed details summary {
+  #altair-viz-b4107f0082484ada99e25f49a5454802.vega-embed details,
+  #altair-viz-b4107f0082484ada99e25f49a5454802.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-0817d6e16542439fba21ca6077b5bb7c"></div>
+<div id="altair-viz-b4107f0082484ada99e25f49a5454802"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-0817d6e16542439fba21ca6077b5bb7c") {
-      outputDiv = document.getElementById("altair-viz-0817d6e16542439fba21ca6077b5bb7c");
+    if (outputDiv.id !== "altair-viz-b4107f0082484ada99e25f49a5454802") {
+      outputDiv = document.getElementById("altair-viz-b4107f0082484ada99e25f49a5454802");
     }
 
     const paths = {
@@ -10993,23 +10986,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[27]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-cff8c4d798fc42d5b0af9ea3b3c92176.vega-embed {
+  #altair-viz-38b81632f51048208a840c9d8782caf1.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-cff8c4d798fc42d5b0af9ea3b3c92176.vega-embed details,
-  #altair-viz-cff8c4d798fc42d5b0af9ea3b3c92176.vega-embed details summary {
+  #altair-viz-38b81632f51048208a840c9d8782caf1.vega-embed details,
+  #altair-viz-38b81632f51048208a840c9d8782caf1.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-cff8c4d798fc42d5b0af9ea3b3c92176"></div>
+<div id="altair-viz-38b81632f51048208a840c9d8782caf1"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-cff8c4d798fc42d5b0af9ea3b3c92176") {
-      outputDiv = document.getElementById("altair-viz-cff8c4d798fc42d5b0af9ea3b3c92176");
+    if (outputDiv.id !== "altair-viz-38b81632f51048208a840c9d8782caf1") {
+      outputDiv = document.getElementById("altair-viz-38b81632f51048208a840c9d8782caf1");
     }
 
     const paths = {
@@ -11103,23 +11096,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[28]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-7d674800f4834538a7ece3ea9cdcbc3a.vega-embed {
+  #altair-viz-a41da3cb6c77413dbdfe092975054740.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-7d674800f4834538a7ece3ea9cdcbc3a.vega-embed details,
-  #altair-viz-7d674800f4834538a7ece3ea9cdcbc3a.vega-embed details summary {
+  #altair-viz-a41da3cb6c77413dbdfe092975054740.vega-embed details,
+  #altair-viz-a41da3cb6c77413dbdfe092975054740.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-7d674800f4834538a7ece3ea9cdcbc3a"></div>
+<div id="altair-viz-a41da3cb6c77413dbdfe092975054740"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-7d674800f4834538a7ece3ea9cdcbc3a") {
-      outputDiv = document.getElementById("altair-viz-7d674800f4834538a7ece3ea9cdcbc3a");
+    if (outputDiv.id !== "altair-viz-a41da3cb6c77413dbdfe092975054740") {
+      outputDiv = document.getElementById("altair-viz-a41da3cb6c77413dbdfe092975054740");
     }
 
     const paths = {
@@ -11180,7 +11173,7 @@ Name: hom_rate, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>What it suggested:</strong> Europe and Asia are low and flat. The Americas fell from 15.5 in 2010 to about 9–10 in 2014–2018 and then rose again. The jump to 17.1 in 2024 is mostly because fewer countries have reported 2024 yet, so the median is taken over a different set of countries. Medians over changing sets of countries are fragile, so the final trend chart follows the same nine countries throughout instead of regional summaries.</p>
+<p><strong>What it suggested:</strong> Europe and Asia are low and flat. The Americas fell from 15.5 in 2010 to about 9–10 in 2014–2018 and then rose again. The jump to 17.1 in 2024 is mostly because fewer countries have reported 2024 yet, so the median is taken over a different set of countries. Medians over changing sets of countries are fragile, so the final trend chart for the US and its peers (Viz 2) follows the same nine countries throughout. For the global picture (Viz 6), UNODC's own regional estimates, which cover every country in every year, replace these medians.</p>
 </div>
 </div>
 </div>
@@ -11215,23 +11208,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[29]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-e4e5ede06e8447e8828de06675a78f62.vega-embed {
+  #altair-viz-947d325999324824a936d016f87dd26a.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-e4e5ede06e8447e8828de06675a78f62.vega-embed details,
-  #altair-viz-e4e5ede06e8447e8828de06675a78f62.vega-embed details summary {
+  #altair-viz-947d325999324824a936d016f87dd26a.vega-embed details,
+  #altair-viz-947d325999324824a936d016f87dd26a.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-e4e5ede06e8447e8828de06675a78f62"></div>
+<div id="altair-viz-947d325999324824a936d016f87dd26a"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-e4e5ede06e8447e8828de06675a78f62") {
-      outputDiv = document.getElementById("altair-viz-e4e5ede06e8447e8828de06675a78f62");
+    if (outputDiv.id !== "altair-viz-947d325999324824a936d016f87dd26a") {
+      outputDiv = document.getElementById("altair-viz-947d325999324824a936d016f87dd26a");
     }
 
     const paths = {
@@ -11292,7 +11285,7 @@ Name: hom_rate, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>What it suggested:</strong> 13 of the 15 highest-rate countries are in the Americas (the other two are South Africa and Eswatini), and the lowest are a mix of East Asian, Gulf and Western European countries. Japan, Italy, Spain and the Netherlands, four of our peers, are among the lowest 15. The highest rate is more than 250 times the lowest, which again points to a log scale.</p>
+<p><strong>What it suggested:</strong> 13 of the 15 highest-rate countries are in the Americas (the other two are South Africa and Eswatini), and the lowest are a mix of East Asian, Gulf and Western European countries. Japan, Italy, Spain and the Netherlands, four of our peers, are among the lowest 15. The highest rate is more than 200 times the lowest, which again points to a log scale.</p>
 </div>
 </div>
 </div>
@@ -11331,23 +11324,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-4775bd861db34eb5b35a5016fa436948.vega-embed {
+  #altair-viz-25bb7699cefc4aa1a72a33281f097de6.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-4775bd861db34eb5b35a5016fa436948.vega-embed details,
-  #altair-viz-4775bd861db34eb5b35a5016fa436948.vega-embed details summary {
+  #altair-viz-25bb7699cefc4aa1a72a33281f097de6.vega-embed details,
+  #altair-viz-25bb7699cefc4aa1a72a33281f097de6.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-4775bd861db34eb5b35a5016fa436948"></div>
+<div id="altair-viz-25bb7699cefc4aa1a72a33281f097de6"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-4775bd861db34eb5b35a5016fa436948") {
-      outputDiv = document.getElementById("altair-viz-4775bd861db34eb5b35a5016fa436948");
+    if (outputDiv.id !== "altair-viz-25bb7699cefc4aa1a72a33281f097de6") {
+      outputDiv = document.getElementById("altair-viz-25bb7699cefc4aa1a72a33281f097de6");
     }
 
     const paths = {
@@ -11415,7 +11408,7 @@ Name: hom_rate, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>What it suggested:</strong> most countries sit below the dashed no-change line: homicide fell in 63 of 87 countries between 2010–2012 and 2022–2024 (median change −34% in Europe, −32% in Asia, −19% in the Americas). The large rises are in the Americas (Haiti, Ecuador, Chile, Uruguay, Costa Rica). Because high-income countries mostly fell, the US rise (Viz 2) stands out.</p>
+<p><strong>What it suggested:</strong> most countries sit below the dashed no-change line: homicide fell in 63 of 87 countries between 2010–2012 and 2022–2024 (median change −34% in Europe, −32% in Asia, −19% in the Americas). Most of the large rises are in the Americas (Haiti, Ecuador, Chile, Uruguay, Costa Rica); Myanmar is the one large rise elsewhere. Because high-income countries mostly fell, the US rise (Viz 2) stands out.</p>
 </div>
 </div>
 </div>
@@ -11452,23 +11445,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[31]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-d6491a7066d34b18b1c70833145b5a9a.vega-embed {
+  #altair-viz-9cda7238fb8f48678092931819db6048.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-d6491a7066d34b18b1c70833145b5a9a.vega-embed details,
-  #altair-viz-d6491a7066d34b18b1c70833145b5a9a.vega-embed details summary {
+  #altair-viz-9cda7238fb8f48678092931819db6048.vega-embed details,
+  #altair-viz-9cda7238fb8f48678092931819db6048.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-d6491a7066d34b18b1c70833145b5a9a"></div>
+<div id="altair-viz-9cda7238fb8f48678092931819db6048"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-d6491a7066d34b18b1c70833145b5a9a") {
-      outputDiv = document.getElementById("altair-viz-d6491a7066d34b18b1c70833145b5a9a");
+    if (outputDiv.id !== "altair-viz-9cda7238fb8f48678092931819db6048") {
+      outputDiv = document.getElementById("altair-viz-9cda7238fb8f48678092931819db6048");
     }
 
     const paths = {
@@ -11540,7 +11533,7 @@ Name: hom_rate, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.-The-United-States-among-its-peer-countries">6. The United States among its peer countries<a class="anchor-link" href="#6.-The-United-States-among-its-peer-countries">¶</a></h2>
+<h2 id="6.-Final-figures:-the-United-States,-its-peers-and-the-world">6. Final figures: the United States, its peers and the world<a class="anchor-link" href="#6.-Final-figures:-the-United-States,-its-peers-and-the-world">¶</a></h2>
 </div>
 </div>
 </div>
@@ -11551,9 +11544,9 @@ Name: hom_rate, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The group's theme runs from Seattle to the United States to the world, so the most useful world-scale comparison is the United States against a small set of comparable countries, not against all 126.</p>
+<p>The group's theme runs from Seattle to the United States to the world, so the most useful world-scale comparison is the United States against a small set of comparable countries, not against all 123 jurisdictions with enough data (section 5).</p>
 <p><strong>Peer countries (8):</strong> Canada, France, Germany, Italy and Japan (the other members of the G7), plus Australia, Spain and the Netherlands. All are large, high-income democracies with at least 14 years of homicide data in 2010–2024. The United Kingdom would belong in this list but is left out because UNODC reports its three nations separately and made this analysis even more complex. Crime was not used to choose the peers.</p>
-<p>Each visualization below follows the same pattern: the data it uses, a few design trials (rough versions that tried other chart types, scales and encodings), the final figure, labeled <strong>Final</strong>, and a note on the process and the final design choice. Viz 1, 2 and 3 go into the group report; Viz 4 and 5 are backups.</p>
+<p>Each visualization below follows the same pattern: the data it uses, a few design trials (rough versions that tried other chart types, scales and encodings), the final figure, labeled Final, and a note on the process and the final design choice. Viz 1–5 compare the United States with its peers; Viz 6 steps back to the world as a whole.</p>
 </div>
 </div>
 </div>
@@ -11841,23 +11834,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[34]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-6654492618e94f1eaf000d0721e134f7.vega-embed {
+  #altair-viz-18af1aae9a504cab9d4b7c1385bb5480.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-6654492618e94f1eaf000d0721e134f7.vega-embed details,
-  #altair-viz-6654492618e94f1eaf000d0721e134f7.vega-embed details summary {
+  #altair-viz-18af1aae9a504cab9d4b7c1385bb5480.vega-embed details,
+  #altair-viz-18af1aae9a504cab9d4b7c1385bb5480.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-6654492618e94f1eaf000d0721e134f7"></div>
+<div id="altair-viz-18af1aae9a504cab9d4b7c1385bb5480"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-6654492618e94f1eaf000d0721e134f7") {
-      outputDiv = document.getElementById("altair-viz-6654492618e94f1eaf000d0721e134f7");
+    if (outputDiv.id !== "altair-viz-18af1aae9a504cab9d4b7c1385bb5480") {
+      outputDiv = document.getElementById("altair-viz-18af1aae9a504cab9d4b7c1385bb5480");
     }
 
     const paths = {
@@ -11937,23 +11930,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[35]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-5012686b8d5944cca059b47a9bf6932c.vega-embed {
+  #altair-viz-cbd0362415c4476d8225dd5bad25073b.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-5012686b8d5944cca059b47a9bf6932c.vega-embed details,
-  #altair-viz-5012686b8d5944cca059b47a9bf6932c.vega-embed details summary {
+  #altair-viz-cbd0362415c4476d8225dd5bad25073b.vega-embed details,
+  #altair-viz-cbd0362415c4476d8225dd5bad25073b.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-5012686b8d5944cca059b47a9bf6932c"></div>
+<div id="altair-viz-cbd0362415c4476d8225dd5bad25073b"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-5012686b8d5944cca059b47a9bf6932c") {
-      outputDiv = document.getElementById("altair-viz-5012686b8d5944cca059b47a9bf6932c");
+    if (outputDiv.id !== "altair-viz-cbd0362415c4476d8225dd5bad25073b") {
+      outputDiv = document.getElementById("altair-viz-cbd0362415c4476d8225dd5bad25073b");
     }
 
     const paths = {
@@ -12054,23 +12047,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-6fa08c2c00ca4616b9240ec8e9674ab3.vega-embed {
+  #altair-viz-9abf3917893c48e0b5e023ae0f80927e.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-6fa08c2c00ca4616b9240ec8e9674ab3.vega-embed details,
-  #altair-viz-6fa08c2c00ca4616b9240ec8e9674ab3.vega-embed details summary {
+  #altair-viz-9abf3917893c48e0b5e023ae0f80927e.vega-embed details,
+  #altair-viz-9abf3917893c48e0b5e023ae0f80927e.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-6fa08c2c00ca4616b9240ec8e9674ab3"></div>
+<div id="altair-viz-9abf3917893c48e0b5e023ae0f80927e"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-6fa08c2c00ca4616b9240ec8e9674ab3") {
-      outputDiv = document.getElementById("altair-viz-6fa08c2c00ca4616b9240ec8e9674ab3");
+    if (outputDiv.id !== "altair-viz-9abf3917893c48e0b5e023ae0f80927e") {
+      outputDiv = document.getElementById("altair-viz-9abf3917893c48e0b5e023ae0f80927e");
     }
 
     const paths = {
@@ -12210,23 +12203,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[38]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-7343c8d0ce424eea91cd4204e868475d.vega-embed {
+  #altair-viz-919f9fe6ca774aa48bd455e0c17f4a79.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-7343c8d0ce424eea91cd4204e868475d.vega-embed details,
-  #altair-viz-7343c8d0ce424eea91cd4204e868475d.vega-embed details summary {
+  #altair-viz-919f9fe6ca774aa48bd455e0c17f4a79.vega-embed details,
+  #altair-viz-919f9fe6ca774aa48bd455e0c17f4a79.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-7343c8d0ce424eea91cd4204e868475d"></div>
+<div id="altair-viz-919f9fe6ca774aa48bd455e0c17f4a79"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-7343c8d0ce424eea91cd4204e868475d") {
-      outputDiv = document.getElementById("altair-viz-7343c8d0ce424eea91cd4204e868475d");
+    if (outputDiv.id !== "altair-viz-919f9fe6ca774aa48bd455e0c17f4a79") {
+      outputDiv = document.getElementById("altair-viz-919f9fe6ca774aa48bd455e0c17f4a79");
     }
 
     const paths = {
@@ -12309,23 +12302,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[39]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-0453f8bc7aa14a45af9e4c40b88d834d.vega-embed {
+  #altair-viz-ad3e0f34823242eeb17bcd2d7e57f40d.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-0453f8bc7aa14a45af9e4c40b88d834d.vega-embed details,
-  #altair-viz-0453f8bc7aa14a45af9e4c40b88d834d.vega-embed details summary {
+  #altair-viz-ad3e0f34823242eeb17bcd2d7e57f40d.vega-embed details,
+  #altair-viz-ad3e0f34823242eeb17bcd2d7e57f40d.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-0453f8bc7aa14a45af9e4c40b88d834d"></div>
+<div id="altair-viz-ad3e0f34823242eeb17bcd2d7e57f40d"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-0453f8bc7aa14a45af9e4c40b88d834d") {
-      outputDiv = document.getElementById("altair-viz-0453f8bc7aa14a45af9e4c40b88d834d");
+    if (outputDiv.id !== "altair-viz-ad3e0f34823242eeb17bcd2d7e57f40d") {
+      outputDiv = document.getElementById("altair-viz-ad3e0f34823242eeb17bcd2d7e57f40d");
     }
 
     const paths = {
@@ -12436,23 +12429,23 @@ Name: hom_rate, dtype: float64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-d6d9cdc683d1431c9eafc16764fe916c.vega-embed {
+  #altair-viz-3bb0c6b6f7eb48018e63d60cf35f1cd7.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-d6d9cdc683d1431c9eafc16764fe916c.vega-embed details,
-  #altair-viz-d6d9cdc683d1431c9eafc16764fe916c.vega-embed details summary {
+  #altair-viz-3bb0c6b6f7eb48018e63d60cf35f1cd7.vega-embed details,
+  #altair-viz-3bb0c6b6f7eb48018e63d60cf35f1cd7.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-d6d9cdc683d1431c9eafc16764fe916c"></div>
+<div id="altair-viz-3bb0c6b6f7eb48018e63d60cf35f1cd7"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-d6d9cdc683d1431c9eafc16764fe916c") {
-      outputDiv = document.getElementById("altair-viz-d6d9cdc683d1431c9eafc16764fe916c");
+    if (outputDiv.id !== "altair-viz-3bb0c6b6f7eb48018e63d60cf35f1cd7") {
+      outputDiv = document.getElementById("altair-viz-3bb0c6b6f7eb48018e63d60cf35f1cd7");
     }
 
     const paths = {
@@ -12620,23 +12613,23 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[42]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-91e9ec400a874ee4806a190dd54ec46a.vega-embed {
+  #altair-viz-6c31040dc96f4db08aeca0e203099b0d.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-91e9ec400a874ee4806a190dd54ec46a.vega-embed details,
-  #altair-viz-91e9ec400a874ee4806a190dd54ec46a.vega-embed details summary {
+  #altair-viz-6c31040dc96f4db08aeca0e203099b0d.vega-embed details,
+  #altair-viz-6c31040dc96f4db08aeca0e203099b0d.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-91e9ec400a874ee4806a190dd54ec46a"></div>
+<div id="altair-viz-6c31040dc96f4db08aeca0e203099b0d"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-91e9ec400a874ee4806a190dd54ec46a") {
-      outputDiv = document.getElementById("altair-viz-91e9ec400a874ee4806a190dd54ec46a");
+    if (outputDiv.id !== "altair-viz-6c31040dc96f4db08aeca0e203099b0d") {
+      outputDiv = document.getElementById("altair-viz-6c31040dc96f4db08aeca0e203099b0d");
     }
 
     const paths = {
@@ -12717,23 +12710,23 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[43]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-0acaf8499137478995b5169f84a2471a.vega-embed {
+  #altair-viz-05e824857cbb46f48019c41d40f6f9e2.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-0acaf8499137478995b5169f84a2471a.vega-embed details,
-  #altair-viz-0acaf8499137478995b5169f84a2471a.vega-embed details summary {
+  #altair-viz-05e824857cbb46f48019c41d40f6f9e2.vega-embed details,
+  #altair-viz-05e824857cbb46f48019c41d40f6f9e2.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-0acaf8499137478995b5169f84a2471a"></div>
+<div id="altair-viz-05e824857cbb46f48019c41d40f6f9e2"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-0acaf8499137478995b5169f84a2471a") {
-      outputDiv = document.getElementById("altair-viz-0acaf8499137478995b5169f84a2471a");
+    if (outputDiv.id !== "altair-viz-05e824857cbb46f48019c41d40f6f9e2") {
+      outputDiv = document.getElementById("altair-viz-05e824857cbb46f48019c41d40f6f9e2");
     }
 
     const paths = {
@@ -12864,13 +12857,7 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>gdp_pc_ppp: fit slope -0.776; US rate 5.3 vs fitted 1.2 per 100,000
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>gini: fit slope 0.051; US rate 5.3 vs fitted 4.9 per 100,000
+gini: fit slope 0.051; US rate 5.3 vs fitted 4.9 per 100,000
 </pre>
 </div>
 </div>
@@ -12878,23 +12865,23 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-b87df1159d0444cc88359167046f7a06.vega-embed {
+  #altair-viz-67531d3239e7486897e3c4917439dac1.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-b87df1159d0444cc88359167046f7a06.vega-embed details,
-  #altair-viz-b87df1159d0444cc88359167046f7a06.vega-embed details summary {
+  #altair-viz-67531d3239e7486897e3c4917439dac1.vega-embed details,
+  #altair-viz-67531d3239e7486897e3c4917439dac1.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-b87df1159d0444cc88359167046f7a06"></div>
+<div id="altair-viz-67531d3239e7486897e3c4917439dac1"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-b87df1159d0444cc88359167046f7a06") {
-      outputDiv = document.getElementById("altair-viz-b87df1159d0444cc88359167046f7a06");
+    if (outputDiv.id !== "altair-viz-67531d3239e7486897e3c4917439dac1") {
+      outputDiv = document.getElementById("altair-viz-67531d3239e7486897e3c4917439dac1");
     }
 
     const paths = {
@@ -13123,23 +13110,23 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[46]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-54457e3734fb471abc85cdca65e7f167.vega-embed {
+  #altair-viz-c1ed97d12af245cda045006ce973366a.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-54457e3734fb471abc85cdca65e7f167.vega-embed details,
-  #altair-viz-54457e3734fb471abc85cdca65e7f167.vega-embed details summary {
+  #altair-viz-c1ed97d12af245cda045006ce973366a.vega-embed details,
+  #altair-viz-c1ed97d12af245cda045006ce973366a.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-54457e3734fb471abc85cdca65e7f167"></div>
+<div id="altair-viz-c1ed97d12af245cda045006ce973366a"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-54457e3734fb471abc85cdca65e7f167") {
-      outputDiv = document.getElementById("altair-viz-54457e3734fb471abc85cdca65e7f167");
+    if (outputDiv.id !== "altair-viz-c1ed97d12af245cda045006ce973366a") {
+      outputDiv = document.getElementById("altair-viz-c1ed97d12af245cda045006ce973366a");
     }
 
     const paths = {
@@ -13239,23 +13226,23 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-6126427c0abc421fa83098bccd205a3e.vega-embed {
+  #altair-viz-3cdbe665f8de48b9b3c139000d24dec4.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-6126427c0abc421fa83098bccd205a3e.vega-embed details,
-  #altair-viz-6126427c0abc421fa83098bccd205a3e.vega-embed details summary {
+  #altair-viz-3cdbe665f8de48b9b3c139000d24dec4.vega-embed details,
+  #altair-viz-3cdbe665f8de48b9b3c139000d24dec4.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-6126427c0abc421fa83098bccd205a3e"></div>
+<div id="altair-viz-3cdbe665f8de48b9b3c139000d24dec4"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-6126427c0abc421fa83098bccd205a3e") {
-      outputDiv = document.getElementById("altair-viz-6126427c0abc421fa83098bccd205a3e");
+    if (outputDiv.id !== "altair-viz-3cdbe665f8de48b9b3c139000d24dec4") {
+      outputDiv = document.getElementById("altair-viz-3cdbe665f8de48b9b3c139000d24dec4");
     }
 
     const paths = {
@@ -13482,23 +13469,23 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[49]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-25a1bfea81194f58a334f9301d086ddd.vega-embed {
+  #altair-viz-18486bb756304988ac8fdb345b81366e.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-25a1bfea81194f58a334f9301d086ddd.vega-embed details,
-  #altair-viz-25a1bfea81194f58a334f9301d086ddd.vega-embed details summary {
+  #altair-viz-18486bb756304988ac8fdb345b81366e.vega-embed details,
+  #altair-viz-18486bb756304988ac8fdb345b81366e.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-25a1bfea81194f58a334f9301d086ddd"></div>
+<div id="altair-viz-18486bb756304988ac8fdb345b81366e"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-25a1bfea81194f58a334f9301d086ddd") {
-      outputDiv = document.getElementById("altair-viz-25a1bfea81194f58a334f9301d086ddd");
+    if (outputDiv.id !== "altair-viz-18486bb756304988ac8fdb345b81366e") {
+      outputDiv = document.getElementById("altair-viz-18486bb756304988ac8fdb345b81366e");
     }
 
     const paths = {
@@ -13577,23 +13564,23 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[50]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-377c74c0ee9b49918bb625b38e01f275.vega-embed {
+  #altair-viz-f851086fdba3409181a063588af2b6e7.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-377c74c0ee9b49918bb625b38e01f275.vega-embed details,
-  #altair-viz-377c74c0ee9b49918bb625b38e01f275.vega-embed details summary {
+  #altair-viz-f851086fdba3409181a063588af2b6e7.vega-embed details,
+  #altair-viz-f851086fdba3409181a063588af2b6e7.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-377c74c0ee9b49918bb625b38e01f275"></div>
+<div id="altair-viz-f851086fdba3409181a063588af2b6e7"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-377c74c0ee9b49918bb625b38e01f275") {
-      outputDiv = document.getElementById("altair-viz-377c74c0ee9b49918bb625b38e01f275");
+    if (outputDiv.id !== "altair-viz-f851086fdba3409181a063588af2b6e7") {
+      outputDiv = document.getElementById("altair-viz-f851086fdba3409181a063588af2b6e7");
     }
 
     const paths = {
@@ -13698,23 +13685,23 @@ United States    2
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-2b6ad863a96146e68b4aeb49e9914f26.vega-embed {
+  #altair-viz-2d2170366c9a479dab4f96e82d9d4f69.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-2b6ad863a96146e68b4aeb49e9914f26.vega-embed details,
-  #altair-viz-2b6ad863a96146e68b4aeb49e9914f26.vega-embed details summary {
+  #altair-viz-2d2170366c9a479dab4f96e82d9d4f69.vega-embed details,
+  #altair-viz-2d2170366c9a479dab4f96e82d9d4f69.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-2b6ad863a96146e68b4aeb49e9914f26"></div>
+<div id="altair-viz-2d2170366c9a479dab4f96e82d9d4f69"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-2b6ad863a96146e68b4aeb49e9914f26") {
-      outputDiv = document.getElementById("altair-viz-2b6ad863a96146e68b4aeb49e9914f26");
+    if (outputDiv.id !== "altair-viz-2d2170366c9a479dab4f96e82d9d4f69") {
+      outputDiv = document.getElementById("altair-viz-2d2170366c9a479dab4f96e82d9d4f69");
     }
 
     const paths = {
@@ -13780,13 +13767,513 @@ United States    2
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec4bcfa1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Viz-6-%E2%80%94-How-has-homicide-changed-around-the-world,-and-where-does-the-US-sit?">Viz 6 — How has homicide changed around the world, and where does the US sit?<a class="anchor-link" href="#Viz-6-%E2%80%94-How-has-homicide-changed-around-the-world,-and-where-does-the-US-sit?">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87689c89">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Goal:</strong> a global picture for the presentation: how homicide changed in each world region, and in the world as a whole, from 2010 to 2024, and where the United States sits. The country reports used in Viz 1–5 cannot show this, because the set of countries that report changes from year to year (Exploration 3 in section 5a shows the regional median jumping in 2024 for that reason). This figure uses UNODC's own estimates for each region and for the world instead, which cover every country, filling in those that do not report. The US line comes from its own reports, as in Viz 2.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5721dd78">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Data for Viz 6: UNODC's own homicide estimates for the world regions and the world (second sheet of the homicide workbook).</span>
+<span class="c1"># They cover every country, filling in those that do not report, so each year compares the same set of countries.</span>
+<span class="n">reg_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="n">HOMICIDE</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"data_cts_homicide_reg_estimates"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">reg_est</span> <span class="o">=</span> <span class="p">(</span><span class="n">reg_raw</span><span class="p">[(</span><span class="n">reg_raw</span><span class="o">.</span><span class="n">subregion</span> <span class="o">==</span> <span class="s2">"All"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">reg_raw</span><span class="o">.</span><span class="n">sex</span> <span class="o">==</span> <span class="s2">"Total"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">reg_raw</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+                   <span class="o">&amp;</span> <span class="p">(</span><span class="n">reg_raw</span><span class="o">.</span><span class="n">series</span> <span class="o">==</span> <span class="s2">"Victims of intentional homicide per 100,000 population"</span><span class="p">)]</span>
+           <span class="p">[[</span><span class="s2">"region"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"region"</span><span class="p">:</span> <span class="s2">"series"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"rate"</span><span class="p">}))</span>
+<span class="k">assert</span> <span class="n">reg_est</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"series"</span><span class="p">)</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">END</span> <span class="o">-</span> <span class="n">START</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="s2">"a region is missing a year"</span>
+<span class="n">chg6</span> <span class="o">=</span> <span class="n">reg_est</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"series"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"year"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"rate"</span><span class="p">)[[</span><span class="n">START</span><span class="p">,</span> <span class="n">END</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">END</span><span class="p">]]</span>
+<span class="n">chg6</span><span class="p">[</span><span class="sa">f</span><span class="s2">"change </span><span class="si">{</span><span class="n">START</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">END</span><span class="si">}</span><span class="s2"> %"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">chg6</span><span class="p">[</span><span class="n">END</span><span class="p">]</span> <span class="o">/</span> <span class="n">chg6</span><span class="p">[</span><span class="n">START</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">chg6</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">END</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[52]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>year</th>
+<th>2010</th>
+<th>2023</th>
+<th>2024</th>
+<th>change 2010-2024 %</th>
+</tr>
+<tr>
+<th>series</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Americas</th>
+<td>16.8</td>
+<td>14.5</td>
+<td>14.0</td>
+<td>-16.8</td>
+</tr>
+<tr>
+<th>Africa</th>
+<td>12.3</td>
+<td>10.8</td>
+<td>10.5</td>
+<td>-14.5</td>
+</tr>
+<tr>
+<th>World</th>
+<td>6.1</td>
+<td>5.2</td>
+<td>5.1</td>
+<td>-15.8</td>
+</tr>
+<tr>
+<th>Oceania</th>
+<td>2.9</td>
+<td>2.9</td>
+<td>3.0</td>
+<td>4.2</td>
+</tr>
+<tr>
+<th>Europe</th>
+<td>3.5</td>
+<td>2.1</td>
+<td>2.4</td>
+<td>-31.2</td>
+</tr>
+<tr>
+<th>Asia</th>
+<td>2.7</td>
+<td>2.0</td>
+<td>2.0</td>
+<td>-26.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c9cc4d8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Design trials</strong></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=51f6124e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [53]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Trial 6a: linear axis, one color per region and a legend</span>
+<span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">reg_est</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Trial 6a: linear axis, one color per region"</span><span class="p">)</span><span class="o">.</span><span class="n">mark_line</span><span class="p">(</span><span class="n">point</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"year:O"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Year"</span><span class="p">),</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span><span class="s2">"rate:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Homicide rate per 100,000"</span><span class="p">),</span>
+    <span class="n">color</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="s2">"series:N"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Region"</span><span class="p">),</span>
+<span class="p">)</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">520</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">260</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[53]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<style>
+  #altair-viz-1d86d2976944404ea9029090dd53a12d.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-1d86d2976944404ea9029090dd53a12d.vega-embed details,
+  #altair-viz-1d86d2976944404ea9029090dd53a12d.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-1d86d2976944404ea9029090dd53a12d"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-1d86d2976944404ea9029090dd53a12d") {
+      outputDiv = document.getElementById("altair-viz-1d86d2976944404ea9029090dd53a12d");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-afa062b0f9e1b270cc5536037857d1ba"}, "mark": {"type": "line", "point": true}, "encoding": {"color": {"field": "series", "title": "Region", "type": "nominal"}, "x": {"field": "year", "title": "Year", "type": "ordinal"}, "y": {"field": "rate", "title": "Homicide rate per 100,000", "type": "quantitative"}}, "height": 260, "title": "Trial 6a: linear axis, one color per region", "width": 520, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-afa062b0f9e1b270cc5536037857d1ba": [{"series": "Africa", "year": 2024, "rate": 10.5003197297381}, {"series": "Americas", "year": 2024, "rate": 13.9676702740216}, {"series": "Asia", "year": 2024, "rate": 1.97732344244296}, {"series": "Europe", "year": 2024, "rate": 2.40378088408996}, {"series": "Oceania", "year": 2024, "rate": 3.00988351796349}, {"series": "World", "year": 2024, "rate": 5.14492609806152}, {"series": "Africa", "year": 2023, "rate": 10.8024137010485}, {"series": "Americas", "year": 2023, "rate": 14.5469746104333}, {"series": "Asia", "year": 2023, "rate": 1.98438386075567}, {"series": "Europe", "year": 2023, "rate": 2.08064445444673}, {"series": "Oceania", "year": 2023, "rate": 2.93112128497271}, {"series": "World", "year": 2023, "rate": 5.22967328049398}, {"series": "Africa", "year": 2022, "rate": 11.1872784952396}, {"series": "Americas", "year": 2022, "rate": 14.8826517341332}, {"series": "Asia", "year": 2022, "rate": 1.92416845136151}, {"series": "Europe", "year": 2022, "rate": 2.1642429844127}, {"series": "Oceania", "year": 2022, "rate": 2.99180176589718}, {"series": "World", "year": 2022, "rate": 5.29516471567154}, {"series": "Africa", "year": 2021, "rate": 11.2950568200962}, {"series": "Americas", "year": 2021, "rate": 15.1594951163915}, {"series": "Asia", "year": 2021, "rate": 2.24463704324787}, {"series": "Europe", "year": 2021, "rate": 2.21825897166997}, {"series": "Oceania", "year": 2021, "rate": 2.84150686286161}, {"series": "World", "year": 2021, "rate": 5.52506221086672}, {"series": "Africa", "year": 2020, "rate": 11.048939183469}, {"series": "Americas", "year": 2020, "rate": 15.0301073443662}, {"series": "Asia", "year": 2020, "rate": 1.97984297767928}, {"series": "Europe", "year": 2020, "rate": 2.3617881385716}, {"series": "Oceania", "year": 2020, "rate": 2.90709114142067}, {"series": "World", "year": 2020, "rate": 5.30423343200632}, {"series": "Africa", "year": 2019, "rate": 11.4767706752133}, {"series": "Americas", "year": 2019, "rate": 15.0165591986165}, {"series": "Asia", "year": 2019, "rate": 2.02418199021796}, {"series": "Europe", "year": 2019, "rate": 2.44667159056811}, {"series": "Oceania", "year": 2019, "rate": 3.03216834602068}, {"series": "World", "year": 2019, "rate": 5.39462515411326}, {"series": "Africa", "year": 2018, "rate": 11.7565145743336}, {"series": "Americas", "year": 2018, "rate": 16.2740137083411}, {"series": "Asia", "year": 2018, "rate": 2.10270071518445}, {"series": "Europe", "year": 2018, "rate": 2.61036885544538}, {"series": "Oceania", "year": 2018, "rate": 2.90635701170972}, {"series": "World", "year": 2018, "rate": 5.64982729083564}, {"series": "Africa", "year": 2017, "rate": 12.2571812808037}, {"series": "Americas", "year": 2017, "rate": 16.9761303975526}, {"series": "Asia", "year": 2017, "rate": 2.19246374614284}, {"series": "Europe", "year": 2017, "rate": 2.92509859845242}, {"series": "Oceania", "year": 2017, "rate": 2.78396806313358}, {"series": "World", "year": 2017, "rate": 5.89115277113773}, {"series": "Africa", "year": 2016, "rate": 12.3792742856263}, {"series": "Americas", "year": 2016, "rate": 16.6981758518378}, {"series": "Asia", "year": 2016, "rate": 2.30275857892869}, {"series": "Europe", "year": 2016, "rate": 3.32502153968094}, {"series": "Oceania", "year": 2016, "rate": 2.85197771851228}, {"series": "World", "year": 2016, "rate": 5.96316238234266}, {"series": "Africa", "year": 2015, "rate": 12.4050862256092}, {"series": "Americas", "year": 2015, "rate": 15.9831496346049}, {"series": "Asia", "year": 2015, "rate": 2.38485612524516}, {"series": "Europe", "year": 2015, "rate": 3.46426285539757}, {"series": "Oceania", "year": 2015, "rate": 2.90863148073057}, {"series": "World", "year": 2015, "rate": 5.91970509541143}, {"series": "Africa", "year": 2014, "rate": 12.5269534495483}, {"series": "Americas", "year": 2014, "rate": 16.2993834800281}, {"series": "Asia", "year": 2014, "rate": 2.59602212175756}, {"series": "Europe", "year": 2014, "rate": 3.42914752533175}, {"series": "Oceania", "year": 2014, "rate": 2.88856671644644}, {"series": "World", "year": 2014, "rate": 6.08744270037318}, {"series": "Africa", "year": 2013, "rate": 12.413666986037}, {"series": "Americas", "year": 2013, "rate": 16.5664258463844}, {"series": "Asia", "year": 2013, "rate": 2.62389063412055}, {"series": "Europe", "year": 2013, "rate": 3.3485077710075}, {"series": "Oceania", "year": 2013, "rate": 2.88919399797717}, {"series": "World", "year": 2013, "rate": 6.09679201239597}, {"series": "Africa", "year": 2012, "rate": 12.4124832705781}, {"series": "Americas", "year": 2012, "rate": 17.1124139664029}, {"series": "Asia", "year": 2012, "rate": 2.69000713560595}, {"series": "Europe", "year": 2012, "rate": 3.39209757119926}, {"series": "Oceania", "year": 2012, "rate": 2.86997745230279}, {"series": "World", "year": 2012, "rate": 6.19736640051966}, {"series": "Africa", "year": 2011, "rate": 12.3562152435259}, {"series": "Americas", "year": 2011, "rate": 16.9948768999938}, {"series": "Asia", "year": 2011, "rate": 2.70893938883809}, {"series": "Europe", "year": 2011, "rate": 3.41177125671565}, {"series": "Oceania", "year": 2011, "rate": 2.89354020759606}, {"series": "World", "year": 2011, "rate": 6.1721219861299}, {"series": "Africa", "year": 2010, "rate": 12.285971732103}, {"series": "Americas", "year": 2010, "rate": 16.790704457317}, {"series": "Asia", "year": 2010, "rate": 2.6743315000825}, {"series": "Europe", "year": 2010, "rate": 3.49345927819241}, {"series": "Oceania", "year": 2010, "rate": 2.88881292589351}, {"series": "World", "year": 2010, "rate": 6.10756212747812}]}}, {"mode": "vega-lite"});
+</script>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b9251c5e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Trial 6b: one panel per region, each with its own y axis</span>
+<span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">reg_est</span><span class="p">)</span><span class="o">.</span><span class="n">mark_line</span><span class="p">(</span><span class="n">point</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"year:O"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Axis</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="mi">2024</span><span class="p">])),</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span><span class="s2">"rate:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Per 100,000"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="n">zero</span><span class="o">=</span><span class="kc">False</span><span class="p">)),</span>
+<span class="p">)</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">160</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span><span class="o">.</span><span class="n">facet</span><span class="p">(</span><span class="n">facet</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Facet</span><span class="p">(</span><span class="s2">"series:N"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">resolve_scale</span><span class="p">(</span>
+    <span class="n">y</span><span class="o">=</span><span class="s2">"independent"</span><span class="p">)</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Trial 6b: one panel per region, each with its own y axis"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[54]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<style>
+  #altair-viz-c79ce0de4a2043dcbca7f2a64ebbc8ca.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-c79ce0de4a2043dcbca7f2a64ebbc8ca.vega-embed details,
+  #altair-viz-c79ce0de4a2043dcbca7f2a64ebbc8ca.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-c79ce0de4a2043dcbca7f2a64ebbc8ca"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-c79ce0de4a2043dcbca7f2a64ebbc8ca") {
+      outputDiv = document.getElementById("altair-viz-c79ce0de4a2043dcbca7f2a64ebbc8ca");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-afa062b0f9e1b270cc5536037857d1ba"}, "facet": {"field": "series", "title": null, "type": "nominal"}, "spec": {"mark": {"type": "line", "point": true}, "encoding": {"x": {"axis": {"values": [2010, 2015, 2020, 2024]}, "field": "year", "title": null, "type": "ordinal"}, "y": {"field": "rate", "scale": {"zero": false}, "title": "Per 100,000", "type": "quantitative"}}, "height": 110, "width": 160}, "columns": 3, "resolve": {"scale": {"y": "independent"}}, "title": "Trial 6b: one panel per region, each with its own y axis", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-afa062b0f9e1b270cc5536037857d1ba": [{"series": "Africa", "year": 2024, "rate": 10.5003197297381}, {"series": "Americas", "year": 2024, "rate": 13.9676702740216}, {"series": "Asia", "year": 2024, "rate": 1.97732344244296}, {"series": "Europe", "year": 2024, "rate": 2.40378088408996}, {"series": "Oceania", "year": 2024, "rate": 3.00988351796349}, {"series": "World", "year": 2024, "rate": 5.14492609806152}, {"series": "Africa", "year": 2023, "rate": 10.8024137010485}, {"series": "Americas", "year": 2023, "rate": 14.5469746104333}, {"series": "Asia", "year": 2023, "rate": 1.98438386075567}, {"series": "Europe", "year": 2023, "rate": 2.08064445444673}, {"series": "Oceania", "year": 2023, "rate": 2.93112128497271}, {"series": "World", "year": 2023, "rate": 5.22967328049398}, {"series": "Africa", "year": 2022, "rate": 11.1872784952396}, {"series": "Americas", "year": 2022, "rate": 14.8826517341332}, {"series": "Asia", "year": 2022, "rate": 1.92416845136151}, {"series": "Europe", "year": 2022, "rate": 2.1642429844127}, {"series": "Oceania", "year": 2022, "rate": 2.99180176589718}, {"series": "World", "year": 2022, "rate": 5.29516471567154}, {"series": "Africa", "year": 2021, "rate": 11.2950568200962}, {"series": "Americas", "year": 2021, "rate": 15.1594951163915}, {"series": "Asia", "year": 2021, "rate": 2.24463704324787}, {"series": "Europe", "year": 2021, "rate": 2.21825897166997}, {"series": "Oceania", "year": 2021, "rate": 2.84150686286161}, {"series": "World", "year": 2021, "rate": 5.52506221086672}, {"series": "Africa", "year": 2020, "rate": 11.048939183469}, {"series": "Americas", "year": 2020, "rate": 15.0301073443662}, {"series": "Asia", "year": 2020, "rate": 1.97984297767928}, {"series": "Europe", "year": 2020, "rate": 2.3617881385716}, {"series": "Oceania", "year": 2020, "rate": 2.90709114142067}, {"series": "World", "year": 2020, "rate": 5.30423343200632}, {"series": "Africa", "year": 2019, "rate": 11.4767706752133}, {"series": "Americas", "year": 2019, "rate": 15.0165591986165}, {"series": "Asia", "year": 2019, "rate": 2.02418199021796}, {"series": "Europe", "year": 2019, "rate": 2.44667159056811}, {"series": "Oceania", "year": 2019, "rate": 3.03216834602068}, {"series": "World", "year": 2019, "rate": 5.39462515411326}, {"series": "Africa", "year": 2018, "rate": 11.7565145743336}, {"series": "Americas", "year": 2018, "rate": 16.2740137083411}, {"series": "Asia", "year": 2018, "rate": 2.10270071518445}, {"series": "Europe", "year": 2018, "rate": 2.61036885544538}, {"series": "Oceania", "year": 2018, "rate": 2.90635701170972}, {"series": "World", "year": 2018, "rate": 5.64982729083564}, {"series": "Africa", "year": 2017, "rate": 12.2571812808037}, {"series": "Americas", "year": 2017, "rate": 16.9761303975526}, {"series": "Asia", "year": 2017, "rate": 2.19246374614284}, {"series": "Europe", "year": 2017, "rate": 2.92509859845242}, {"series": "Oceania", "year": 2017, "rate": 2.78396806313358}, {"series": "World", "year": 2017, "rate": 5.89115277113773}, {"series": "Africa", "year": 2016, "rate": 12.3792742856263}, {"series": "Americas", "year": 2016, "rate": 16.6981758518378}, {"series": "Asia", "year": 2016, "rate": 2.30275857892869}, {"series": "Europe", "year": 2016, "rate": 3.32502153968094}, {"series": "Oceania", "year": 2016, "rate": 2.85197771851228}, {"series": "World", "year": 2016, "rate": 5.96316238234266}, {"series": "Africa", "year": 2015, "rate": 12.4050862256092}, {"series": "Americas", "year": 2015, "rate": 15.9831496346049}, {"series": "Asia", "year": 2015, "rate": 2.38485612524516}, {"series": "Europe", "year": 2015, "rate": 3.46426285539757}, {"series": "Oceania", "year": 2015, "rate": 2.90863148073057}, {"series": "World", "year": 2015, "rate": 5.91970509541143}, {"series": "Africa", "year": 2014, "rate": 12.5269534495483}, {"series": "Americas", "year": 2014, "rate": 16.2993834800281}, {"series": "Asia", "year": 2014, "rate": 2.59602212175756}, {"series": "Europe", "year": 2014, "rate": 3.42914752533175}, {"series": "Oceania", "year": 2014, "rate": 2.88856671644644}, {"series": "World", "year": 2014, "rate": 6.08744270037318}, {"series": "Africa", "year": 2013, "rate": 12.413666986037}, {"series": "Americas", "year": 2013, "rate": 16.5664258463844}, {"series": "Asia", "year": 2013, "rate": 2.62389063412055}, {"series": "Europe", "year": 2013, "rate": 3.3485077710075}, {"series": "Oceania", "year": 2013, "rate": 2.88919399797717}, {"series": "World", "year": 2013, "rate": 6.09679201239597}, {"series": "Africa", "year": 2012, "rate": 12.4124832705781}, {"series": "Americas", "year": 2012, "rate": 17.1124139664029}, {"series": "Asia", "year": 2012, "rate": 2.69000713560595}, {"series": "Europe", "year": 2012, "rate": 3.39209757119926}, {"series": "Oceania", "year": 2012, "rate": 2.86997745230279}, {"series": "World", "year": 2012, "rate": 6.19736640051966}, {"series": "Africa", "year": 2011, "rate": 12.3562152435259}, {"series": "Americas", "year": 2011, "rate": 16.9948768999938}, {"series": "Asia", "year": 2011, "rate": 2.70893938883809}, {"series": "Europe", "year": 2011, "rate": 3.41177125671565}, {"series": "Oceania", "year": 2011, "rate": 2.89354020759606}, {"series": "World", "year": 2011, "rate": 6.1721219861299}, {"series": "Africa", "year": 2010, "rate": 12.285971732103}, {"series": "Americas", "year": 2010, "rate": 16.790704457317}, {"series": "Asia", "year": 2010, "rate": 2.6743315000825}, {"series": "Europe", "year": 2010, "rate": 3.49345927819241}, {"series": "Oceania", "year": 2010, "rate": 2.88881292589351}, {"series": "World", "year": 2010, "rate": 6.10756212747812}]}}, {"mode": "vega-lite"});
+</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9936093">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Final Viz 6 (presentation figure)</strong></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4e529927">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Final Viz 6: regions in gray with direct labels, the world in black, the US in red; log y axis</span>
+<span class="n">REGION_COLOR</span><span class="p">,</span> <span class="n">WORLD_COLOR</span> <span class="o">=</span> <span class="s2">"#8c8c8c"</span><span class="p">,</span> <span class="s2">"#222222"</span>
+<span class="n">WORLD</span> <span class="o">=</span> <span class="s2">"World"</span>
+<span class="n">us6</span> <span class="o">=</span> <span class="n">panel</span><span class="p">[</span><span class="n">panel</span><span class="o">.</span><span class="n">country</span> <span class="o">==</span> <span class="n">ANCHOR</span><span class="p">][[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"hom_rate"</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"hom_rate"</span><span class="p">:</span> <span class="s2">"rate"</span><span class="p">})</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">series</span><span class="o">=</span><span class="n">US</span><span class="p">)</span>
+<span class="n">lines6</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">reg_est</span><span class="p">,</span> <span class="n">us6</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">lines6</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="n">lines6</span><span class="o">.</span><span class="n">series</span> <span class="o">==</span> <span class="n">US</span><span class="p">,</span> <span class="n">lines6</span><span class="o">.</span><span class="n">series</span> <span class="o">==</span> <span class="n">WORLD</span><span class="p">],</span> <span class="p">[</span><span class="n">US</span><span class="p">,</span> <span class="n">WORLD</span><span class="p">],</span> <span class="s2">"Region"</span><span class="p">)</span>
+<span class="n">ends6</span> <span class="o">=</span> <span class="n">lines6</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"series"</span><span class="p">)</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>           <span class="c1"># last point of each line, for the labels</span>
+<span class="n">ends6</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ends6</span><span class="o">.</span><span class="n">series</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">ends6</span><span class="o">.</span><span class="n">rate</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">)</span>
+
+<span class="n">x6</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"year:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Axis</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"d"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="n">END</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))),</span> <span class="n">scale</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">START</span><span class="p">,</span> <span class="n">END</span> <span class="o">+</span> <span class="mf">3.5</span><span class="p">]))</span>
+<span class="n">y6</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span><span class="s2">"rate:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Homicide victims per 100,000 (log scale)"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">"log"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="n">nice</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+           <span class="n">axis</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Axis</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"~g"</span><span class="p">))</span>
+<span class="n">kinds</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Region"</span><span class="p">,</span> <span class="n">WORLD</span><span class="p">,</span> <span class="n">US</span><span class="p">]</span>
+<span class="n">kind_color</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="s2">"kind:N"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="n">kinds</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="n">REGION_COLOR</span><span class="p">,</span> <span class="n">WORLD_COLOR</span><span class="p">,</span> <span class="n">US_COLOR</span><span class="p">]),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+<span class="n">line6</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">lines6</span><span class="p">)</span><span class="o">.</span><span class="n">mark_line</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">x6</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y6</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="s2">"series:N"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">kind_color</span><span class="p">,</span>
+    <span class="n">strokeWidth</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">StrokeWidth</span><span class="p">(</span><span class="s2">"kind:N"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="n">kinds</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">]),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span><span class="s2">"series"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"rate:Q"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">".1f"</span><span class="p">)])</span>
+<span class="n">label_region</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">ends6</span><span class="p">[</span><span class="n">ends6</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"Region"</span><span class="p">])</span><span class="o">.</span><span class="n">mark_text</span><span class="p">(</span><span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fontSize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">x6</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y6</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"label:N"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">kind_color</span><span class="p">)</span>
+<span class="n">label_main</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">ends6</span><span class="p">[</span><span class="n">ends6</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s2">"Region"</span><span class="p">])</span><span class="o">.</span><span class="n">mark_text</span><span class="p">(</span><span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fontSize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontWeight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">x6</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y6</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"label:N"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">kind_color</span><span class="p">)</span>
+
+<span class="n">fig_world</span> <span class="o">=</span> <span class="p">(</span><span class="n">line6</span> <span class="o">+</span> <span class="n">label_region</span> <span class="o">+</span> <span class="n">label_main</span><span class="p">)</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span>
+    <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">380</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Homicide rate by world region, </span><span class="si">{</span><span class="n">START</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">END</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Regions and world: UNODC estimates covering every country. United States: its own reports (latest year 2023)."</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">fig_world</span><span class="p">)</span>
+
+<span class="c1"># the US compared with the world and the regions in the latest year it has</span>
+<span class="n">us_last</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">us6</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"United States </span><span class="si">{</span><span class="n">us_last</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">us6</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'year'</span><span class="p">)</span><span class="o">.</span><span class="n">rate</span><span class="p">[</span><span class="n">us_last</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> per 100,000; "</span>
+      <span class="sa">f</span><span class="s2">"change </span><span class="si">{</span><span class="n">START</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">us_last</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="p">(</span><span class="n">us6</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'year'</span><span class="p">)</span><span class="o">.</span><span class="n">rate</span><span class="p">[</span><span class="n">us_last</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">us6</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'year'</span><span class="p">)</span><span class="o">.</span><span class="n">rate</span><span class="p">[</span><span class="n">START</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">+.0f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reg_est</span><span class="p">[</span><span class="n">reg_est</span><span class="o">.</span><span class="n">year</span> <span class="o">==</span> <span class="n">us_last</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"series"</span><span class="p">)</span><span class="o">.</span><span class="n">rate</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<style>
+  #altair-viz-7bcf4e2497934065b39b02441d1d8e42.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-7bcf4e2497934065b39b02441d1d8e42.vega-embed details,
+  #altair-viz-7bcf4e2497934065b39b02441d1d8e42.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-7bcf4e2497934065b39b02441d1d8e42"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-7bcf4e2497934065b39b02441d1d8e42") {
+      outputDiv = document.getElementById("altair-viz-7bcf4e2497934065b39b02441d1d8e42");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.4.1"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "layer": [{"data": {"name": "data-ff68f3817c17a6a5ac0891b32899b02f"}, "mark": {"type": "line"}, "encoding": {"color": {"field": "kind", "legend": null, "scale": {"domain": ["Region", "World", "United States"], "range": ["#8c8c8c", "#222222", "#d62728"]}, "type": "nominal"}, "detail": {"field": "series", "type": "nominal"}, "strokeWidth": {"field": "kind", "legend": null, "scale": {"domain": ["Region", "World", "United States"], "range": [1.5, 3, 3.5]}, "type": "nominal"}, "tooltip": [{"field": "series", "type": "nominal"}, {"field": "year", "type": "quantitative"}, {"field": "rate", "format": ".1f", "type": "quantitative"}], "x": {"axis": {"format": "d", "values": [2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024]}, "field": "year", "scale": {"domain": [2010, 2027.5]}, "title": null, "type": "quantitative"}, "y": {"axis": {"format": "~g", "values": [2, 3, 5, 10, 20]}, "field": "rate", "scale": {"domain": [1.5, 20], "nice": false, "type": "log"}, "title": "Homicide victims per 100,000 (log scale)", "type": "quantitative"}}}, {"data": {"name": "data-4949929064ec85e4c15f34fd9bef85b3"}, "mark": {"type": "text", "align": "left", "dx": 6, "fontSize": 11}, "encoding": {"color": {"field": "kind", "legend": null, "scale": {"domain": ["Region", "World", "United States"], "range": ["#8c8c8c", "#222222", "#d62728"]}, "type": "nominal"}, "text": {"field": "label", "type": "nominal"}, "x": {"axis": {"format": "d", "values": [2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024]}, "field": "year", "scale": {"domain": [2010, 2027.5]}, "title": null, "type": "quantitative"}, "y": {"axis": {"format": "~g", "values": [2, 3, 5, 10, 20]}, "field": "rate", "scale": {"domain": [1.5, 20], "nice": false, "type": "log"}, "title": "Homicide victims per 100,000 (log scale)", "type": "quantitative"}}}, {"data": {"name": "data-953bb94c4a5a1fd94d7fc9bbd838ecca"}, "mark": {"type": "text", "align": "left", "dx": 6, "fontSize": 12, "fontWeight": "bold"}, "encoding": {"color": {"field": "kind", "legend": null, "scale": {"domain": ["Region", "World", "United States"], "range": ["#8c8c8c", "#222222", "#d62728"]}, "type": "nominal"}, "text": {"field": "label", "type": "nominal"}, "x": {"axis": {"format": "d", "values": [2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024]}, "field": "year", "scale": {"domain": [2010, 2027.5]}, "title": null, "type": "quantitative"}, "y": {"axis": {"format": "~g", "values": [2, 3, 5, 10, 20]}, "field": "rate", "scale": {"domain": [1.5, 20], "nice": false, "type": "log"}, "title": "Homicide victims per 100,000 (log scale)", "type": "quantitative"}}}], "height": 380, "title": {"text": "Homicide rate by world region, 2010-2024", "subtitle": "Regions and world: UNODC estimates covering every country. United States: its own reports (latest year 2023)."}, "width": 640, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-ff68f3817c17a6a5ac0891b32899b02f": [{"series": "Africa", "year": 2024, "rate": 10.5003197297381, "kind": "Region"}, {"series": "Americas", "year": 2024, "rate": 13.9676702740216, "kind": "Region"}, {"series": "Asia", "year": 2024, "rate": 1.97732344244296, "kind": "Region"}, {"series": "Europe", "year": 2024, "rate": 2.40378088408996, "kind": "Region"}, {"series": "Oceania", "year": 2024, "rate": 3.00988351796349, "kind": "Region"}, {"series": "World", "year": 2024, "rate": 5.14492609806152, "kind": "World"}, {"series": "Africa", "year": 2023, "rate": 10.8024137010485, "kind": "Region"}, {"series": "Americas", "year": 2023, "rate": 14.5469746104333, "kind": "Region"}, {"series": "Asia", "year": 2023, "rate": 1.98438386075567, "kind": "Region"}, {"series": "Europe", "year": 2023, "rate": 2.08064445444673, "kind": "Region"}, {"series": "Oceania", "year": 2023, "rate": 2.93112128497271, "kind": "Region"}, {"series": "World", "year": 2023, "rate": 5.22967328049398, "kind": "World"}, {"series": "Africa", "year": 2022, "rate": 11.1872784952396, "kind": "Region"}, {"series": "Americas", "year": 2022, "rate": 14.8826517341332, "kind": "Region"}, {"series": "Asia", "year": 2022, "rate": 1.92416845136151, "kind": "Region"}, {"series": "Europe", "year": 2022, "rate": 2.1642429844127, "kind": "Region"}, {"series": "Oceania", "year": 2022, "rate": 2.99180176589718, "kind": "Region"}, {"series": "World", "year": 2022, "rate": 5.29516471567154, "kind": "World"}, {"series": "Africa", "year": 2021, "rate": 11.2950568200962, "kind": "Region"}, {"series": "Americas", "year": 2021, "rate": 15.1594951163915, "kind": "Region"}, {"series": "Asia", "year": 2021, "rate": 2.24463704324787, "kind": "Region"}, {"series": "Europe", "year": 2021, "rate": 2.21825897166997, "kind": "Region"}, {"series": "Oceania", "year": 2021, "rate": 2.84150686286161, "kind": "Region"}, {"series": "World", "year": 2021, "rate": 5.52506221086672, "kind": "World"}, {"series": "Africa", "year": 2020, "rate": 11.048939183469, "kind": "Region"}, {"series": "Americas", "year": 2020, "rate": 15.0301073443662, "kind": "Region"}, {"series": "Asia", "year": 2020, "rate": 1.97984297767928, "kind": "Region"}, {"series": "Europe", "year": 2020, "rate": 2.3617881385716, "kind": "Region"}, {"series": "Oceania", "year": 2020, "rate": 2.90709114142067, "kind": "Region"}, {"series": "World", "year": 2020, "rate": 5.30423343200632, "kind": "World"}, {"series": "Africa", "year": 2019, "rate": 11.4767706752133, "kind": "Region"}, {"series": "Americas", "year": 2019, "rate": 15.0165591986165, "kind": "Region"}, {"series": "Asia", "year": 2019, "rate": 2.02418199021796, "kind": "Region"}, {"series": "Europe", "year": 2019, "rate": 2.44667159056811, "kind": "Region"}, {"series": "Oceania", "year": 2019, "rate": 3.03216834602068, "kind": "Region"}, {"series": "World", "year": 2019, "rate": 5.39462515411326, "kind": "World"}, {"series": "Africa", "year": 2018, "rate": 11.7565145743336, "kind": "Region"}, {"series": "Americas", "year": 2018, "rate": 16.2740137083411, "kind": "Region"}, {"series": "Asia", "year": 2018, "rate": 2.10270071518445, "kind": "Region"}, {"series": "Europe", "year": 2018, "rate": 2.61036885544538, "kind": "Region"}, {"series": "Oceania", "year": 2018, "rate": 2.90635701170972, "kind": "Region"}, {"series": "World", "year": 2018, "rate": 5.64982729083564, "kind": "World"}, {"series": "Africa", "year": 2017, "rate": 12.2571812808037, "kind": "Region"}, {"series": "Americas", "year": 2017, "rate": 16.9761303975526, "kind": "Region"}, {"series": "Asia", "year": 2017, "rate": 2.19246374614284, "kind": "Region"}, {"series": "Europe", "year": 2017, "rate": 2.92509859845242, "kind": "Region"}, {"series": "Oceania", "year": 2017, "rate": 2.78396806313358, "kind": "Region"}, {"series": "World", "year": 2017, "rate": 5.89115277113773, "kind": "World"}, {"series": "Africa", "year": 2016, "rate": 12.3792742856263, "kind": "Region"}, {"series": "Americas", "year": 2016, "rate": 16.6981758518378, "kind": "Region"}, {"series": "Asia", "year": 2016, "rate": 2.30275857892869, "kind": "Region"}, {"series": "Europe", "year": 2016, "rate": 3.32502153968094, "kind": "Region"}, {"series": "Oceania", "year": 2016, "rate": 2.85197771851228, "kind": "Region"}, {"series": "World", "year": 2016, "rate": 5.96316238234266, "kind": "World"}, {"series": "Africa", "year": 2015, "rate": 12.4050862256092, "kind": "Region"}, {"series": "Americas", "year": 2015, "rate": 15.9831496346049, "kind": "Region"}, {"series": "Asia", "year": 2015, "rate": 2.38485612524516, "kind": "Region"}, {"series": "Europe", "year": 2015, "rate": 3.46426285539757, "kind": "Region"}, {"series": "Oceania", "year": 2015, "rate": 2.90863148073057, "kind": "Region"}, {"series": "World", "year": 2015, "rate": 5.91970509541143, "kind": "World"}, {"series": "Africa", "year": 2014, "rate": 12.5269534495483, "kind": "Region"}, {"series": "Americas", "year": 2014, "rate": 16.2993834800281, "kind": "Region"}, {"series": "Asia", "year": 2014, "rate": 2.59602212175756, "kind": "Region"}, {"series": "Europe", "year": 2014, "rate": 3.42914752533175, "kind": "Region"}, {"series": "Oceania", "year": 2014, "rate": 2.88856671644644, "kind": "Region"}, {"series": "World", "year": 2014, "rate": 6.08744270037318, "kind": "World"}, {"series": "Africa", "year": 2013, "rate": 12.413666986037, "kind": "Region"}, {"series": "Americas", "year": 2013, "rate": 16.5664258463844, "kind": "Region"}, {"series": "Asia", "year": 2013, "rate": 2.62389063412055, "kind": "Region"}, {"series": "Europe", "year": 2013, "rate": 3.3485077710075, "kind": "Region"}, {"series": "Oceania", "year": 2013, "rate": 2.88919399797717, "kind": "Region"}, {"series": "World", "year": 2013, "rate": 6.09679201239597, "kind": "World"}, {"series": "Africa", "year": 2012, "rate": 12.4124832705781, "kind": "Region"}, {"series": "Americas", "year": 2012, "rate": 17.1124139664029, "kind": "Region"}, {"series": "Asia", "year": 2012, "rate": 2.69000713560595, "kind": "Region"}, {"series": "Europe", "year": 2012, "rate": 3.39209757119926, "kind": "Region"}, {"series": "Oceania", "year": 2012, "rate": 2.86997745230279, "kind": "Region"}, {"series": "World", "year": 2012, "rate": 6.19736640051966, "kind": "World"}, {"series": "Africa", "year": 2011, "rate": 12.3562152435259, "kind": "Region"}, {"series": "Americas", "year": 2011, "rate": 16.9948768999938, "kind": "Region"}, {"series": "Asia", "year": 2011, "rate": 2.70893938883809, "kind": "Region"}, {"series": "Europe", "year": 2011, "rate": 3.41177125671565, "kind": "Region"}, {"series": "Oceania", "year": 2011, "rate": 2.89354020759606, "kind": "Region"}, {"series": "World", "year": 2011, "rate": 6.1721219861299, "kind": "World"}, {"series": "Africa", "year": 2010, "rate": 12.285971732103, "kind": "Region"}, {"series": "Americas", "year": 2010, "rate": 16.790704457317, "kind": "Region"}, {"series": "Asia", "year": 2010, "rate": 2.6743315000825, "kind": "Region"}, {"series": "Europe", "year": 2010, "rate": 3.49345927819241, "kind": "Region"}, {"series": "Oceania", "year": 2010, "rate": 2.88881292589351, "kind": "Region"}, {"series": "World", "year": 2010, "rate": 6.10756212747812, "kind": "World"}, {"series": "United States", "year": 2010, "rate": 4.73280651793807, "kind": "United States"}, {"series": "United States", "year": 2011, "rate": 4.66754631709583, "kind": "United States"}, {"series": "United States", "year": 2012, "rate": 4.68473058437162, "kind": "United States"}, {"series": "United States", "year": 2013, "rate": 4.47313924865612, "kind": "United States"}, {"series": "United States", "year": 2014, "rate": 4.38357348743573, "kind": "United States"}, {"series": "United States", "year": 2015, "rate": 4.87019612648983, "kind": "United States"}, {"series": "United States", "year": 2016, "rate": 5.28982026159524, "kind": "United States"}, {"series": "United States", "year": 2017, "rate": 5.20582704229048, "kind": "United States"}, {"series": "United States", "year": 2018, "rate": 4.88693701574911, "kind": "United States"}, {"series": "United States", "year": 2019, "rate": 4.93472178525416, "kind": "United States"}, {"series": "United States", "year": 2020, "rate": 6.35465593745812, "kind": "United States"}, {"series": "United States", "year": 2021, "rate": 6.77972198500888, "kind": "United States"}, {"series": "United States", "year": 2022, "rate": 6.51267429794199, "kind": "United States"}, {"series": "United States", "year": 2023, "rate": 5.76340794073065, "kind": "United States"}], "data-4949929064ec85e4c15f34fd9bef85b3": [{"series": "Oceania", "year": 2024, "rate": 3.00988351796349, "kind": "Region", "label": "Oceania 3.0"}, {"series": "Europe", "year": 2024, "rate": 2.40378088408996, "kind": "Region", "label": "Europe 2.4"}, {"series": "Asia", "year": 2024, "rate": 1.97732344244296, "kind": "Region", "label": "Asia 2.0"}, {"series": "Americas", "year": 2024, "rate": 13.9676702740216, "kind": "Region", "label": "Americas 14.0"}, {"series": "Africa", "year": 2024, "rate": 10.5003197297381, "kind": "Region", "label": "Africa 10.5"}], "data-953bb94c4a5a1fd94d7fc9bbd838ecca": [{"series": "United States", "year": 2023, "rate": 5.76340794073065, "kind": "United States", "label": "United States 5.8"}, {"series": "World", "year": 2024, "rate": 5.14492609806152, "kind": "World", "label": "World 5.1"}]}}, {"mode": "vega-lite"});
+</script>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>United States 2023: 5.8 per 100,000; change 2010-2023: +22%
+series
+Americas    14.55
+Africa      10.80
+World        5.23
+Oceania      2.93
+Europe       2.08
+Asia         1.98
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19d26183">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Process and final choice:</strong> Trial 6a puts the six series on a linear axis with one color per region and a legend. The Americas and Africa take up most of the height, while Asia, Europe and Oceania sit close together near the bottom, so the declines in Asia (−26%) and Europe (−31%) are hard to see, and the reader has to match six colors to a legend. Trial 6b gives each region its own panel and y axis. Every trend is clear, but each panel is rescaled, so Europe's fall from 3.5 to 2.4 looks as large as the Americas' fall from 16.8 to 14.0, and the levels, which are the main point, are lost. The final version keeps every series on one log axis, so levels stay comparable and equal percentage changes look alike; it labels each line at its end with its latest rate instead of using a legend; and it keeps the project's color convention: the United States in red, the world in black and the regions in gray as context. It shows that homicide fell in every region except Oceania between 2010 and 2024 (the world from 6.1 to 5.1 per 100,000, −16%), and that the United States (5.8 in 2023) sits close to the world average (5.2): far below the Americas and Africa, but more than twice the rate of Europe and Asia, where six of its eight peers are. Until 2019 the US rate was below the world average; since its rise in 2020 it has been above it.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cb7032bb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="6a.-Saving-the-report-figures-and-the-data-for-the-group">6a. Saving the report figures and the data for the group<a class="anchor-link" href="#6a.-Saving-the-report-figures-and-the-data-for-the-group">¶</a></h3><p>The three report figures (Viz 1, 2 and 3) and the two backups are saved as PNG files at three times screen resolution in <code>figures/</code>, for the group report and slides.</p>
+<h3 id="6a.-Save-the-report-figures-and-the-data-for-the-group">6a. Save the report figures and the data for the group<a class="anchor-link" href="#6a.-Save-the-report-figures-and-the-data-for-the-group">¶</a></h3><p>The three report figures (Viz 1, 2 and 3), the presentation figure (Viz 6) and the two backups are saved as PNG files at three times screen resolution in <code>figures/</code>, for the group report and slides.</p>
 <p>The yearly homicide rates of the United States and its peers are saved to <code>data/world_homicide_us_peers_2010_2024.csv</code>, so the group can put Seattle, the United States and the world on one chart. Columns: <code>country</code>, <code>iso3</code>, <code>group</code> (United States / Peer countries), <code>year</code>, <code>hom_rate</code> (victims per 100,000), <code>hom_count</code> (victims), and <code>hom_index_2010</code> (the rate with 2010 = 100, so places with very different rates can share one axis).</p>
 </div>
 </div>
@@ -13796,7 +14283,7 @@ United States    2
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">FIG_DIR</span> <span class="o">=</span> <span class="n">DATA_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"figures"</span>
@@ -13804,6 +14291,7 @@ United States    2
 <span class="n">figures</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"world-1-homicide-ranked.png"</span><span class="p">:</span> <span class="n">fig_ranked</span><span class="p">,</span>                 <span class="c1"># report: Viz 1</span>
            <span class="s2">"world-2-homicide-trend.png"</span><span class="p">:</span> <span class="n">fig_trend</span><span class="p">,</span>                   <span class="c1"># report: Viz 2</span>
            <span class="s2">"world-3-homicide-income-inequality.png"</span><span class="p">:</span> <span class="n">fig_scatter</span><span class="p">,</span>     <span class="c1"># report: Viz 3</span>
+           <span class="s2">"world-6-homicide-by-region.png"</span><span class="p">:</span> <span class="n">fig_world</span><span class="p">,</span>               <span class="c1"># presentation: Viz 6</span>
            <span class="s2">"world-backup-income-inequality-bars.png"</span><span class="p">:</span> <span class="n">fig_profile</span><span class="p">,</span>    <span class="c1"># backup: Viz 4</span>
            <span class="s2">"world-backup-crime-mix.png"</span><span class="p">:</span> <span class="n">fig_mix</span><span class="p">}</span>                     <span class="c1"># backup: Viz 5</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">chart</span> <span class="ow">in</span> <span class="n">figures</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -13832,13 +14320,13 @@ United States    2
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>saved to ../figures : ['world-1-homicide-ranked.png', 'world-2-homicide-trend.png', 'world-3-homicide-income-inequality.png', 'world-backup-income-inequality-bars.png', 'world-backup-crime-mix.png']
+<pre>saved to ../figures : ['world-1-homicide-ranked.png', 'world-2-homicide-trend.png', 'world-3-homicide-income-inequality.png', 'world-6-homicide-by-region.png', 'world-backup-income-inequality-bars.png', 'world-backup-crime-mix.png']
 134 rows saved to ../data/world_homicide_us_peers_2010_2024.csv
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[52]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[56]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -14025,11 +14513,12 @@ United States    2
 <h2 id="7.-Summary">7. Summary<a class="anchor-link" href="#7.-Summary">¶</a></h2><p>Three UNODC files (homicide, violent and sexual crime, property crime), merged with World Bank indicators, into a country-year panel (210 jurisdictions, 2003–2024). The analysis uses 2010–2024, the window the group agreed on so that the Seattle, United States and world data match. In that window 123 jurisdictions have at least 10 years of homicide data (42 Europe, 37 Americas, 29 Asia, 11 Africa, 4 Oceania). Homicide is by far the best-covered measure (94 jurisdictions for assault, 81 for robbery, 75 for property crime at the same threshold). The last two years are still incomplete: 108 jurisdictions report a homicide rate for 2023 and 95 for 2024, against 140 for 2019. Coverage is skewed toward Europe and the Americas. Nothing was discarded from the source data.</p>
 <p><strong>What the analysis shows</strong></p>
 <ul>
+<li>Worldwide, homicide fell between 2010 and 2024 in every region except Oceania (UNODC estimates: the world from 6.1 to 5.1 per 100,000, −16%; Europe −31%, Asia −26%, the Americas −17%, Africa −15%, Oceania +4%). The United States (5.8 in 2023) is close to the world average (5.2): far below the Americas (14.6) and Africa (10.8), but more than twice the rate of Europe (2.1) and Asia (2.0). The US was below the world average until 2019 and has been above it since 2020.</li>
 <li>The peers to the US are eight large high-income countries: Canada, France, Germany, Italy, Japan, Australia, Spain and the Netherlands. The US has the highest income of the nine (GDP per capita about 61,000 international dollars, against 41,000 to 60,000) and is the most unequal (Gini 41, against 28 to 35). Its homicide rate for 2020–2024 (6.4 per 100,000) is the highest of the nine, about 3 to 30 times the rates of its peers (Canada 2.1, France 1.2, Germany 0.9, Australia 0.8, the Netherlands and Spain 0.7, Italy 0.5, Japan 0.2). Comparing 2010–12 with 2022–24, homicide fell in five of the eight peers, was flat in Germany and France, and rose in Canada (+27%) and the US (+31%; the US has no 2024 figure yet, so its later period is 2022–2023). The UK is not in the list because UNODC reports its three nations separately.</li>
 <li>Among the six of these countries that report every category, recorded property crime (burglary + theft) is 81% of recorded property-plus-violent crime in the US for 2020–2024, in the middle of the range (95% in Japan and the Netherlands, 87% Germany, 79% Spain, 76% France). US burglary (268 per 100,000) is in the lower half of the nine. So on recorded data the US is not unusually property-crime heavy; it stands out on homicide. Recorded property and assault figures depend heavily on definitions and reporting, so this is a broad contrast only.</li>
 <li>Across countries, homicide is lower where income is higher (GDP per capita, 92 countries) and higher where inequality is greater (Gini index, 84 countries). Against the fitted lines, the United States has about four times the homicide rate usual for its income (5.3 against 1.2 per 100,000, country averages 2010–2024), but close to the rate usual for its inequality (4.9): its homicide level looks like that of a more unequal country, not a richer one. These are patterns across country averages, not causal effects.</li>
 </ul>
-<p>Six exploratory plots across all countries (section 5a) led to the final design. Five charts compare the United States with its peer countries (section 6), each shown after the design trials that led to it. Three go into the group report: the ranked dot plots (Viz 1), the homicide trend (Viz 2) and the scatterplots against income and inequality (Viz 3). The income and inequality bars (Viz 4) and the crime mix (Viz 5) are kept as backups. Section 8 gives the design notes for each, and section 6a saves the figures and the data the group needs for a chart that combines Seattle, the United States and the world.</p>
+<p>Six exploratory plots across all countries (section 5a) led to the final design. Five charts compare the United States with its peer countries (section 6), each shown after the design trials that led to it. Three go into the group report: the ranked dot plots (Viz 1), the homicide trend (Viz 2) and the scatterplots against income and inequality (Viz 3). The income and inequality bars (Viz 4) and the crime mix (Viz 5) are kept as backups. A sixth chart (Viz 6) shows homicide by world region, with the United States, for the presentation. Section 8 gives the design notes for each, and section 6a saves the figures and the data the group needs for a chart that combines Seattle, the United States and the world.</p>
 </div>
 </div>
 </div>
@@ -14040,13 +14529,13 @@ United States    2
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.-Visualization-design-notes">8. Visualization design notes<a class="anchor-link" href="#8.-Visualization-design-notes">¶</a></h2><p>Five visualizations built around one question: how does the United States compare with other large high-income countries? All use the agreed 2010–2024 window and one color convention: red for the United States, blue for its peers, gray for all other countries. Viz 1, 2 and 3 go into the group report; Viz 4 and 5 are backups. All five are drawn in section 6 and saved in section 6a. Ideas we considered but did not develop are listed at the end.</p>
+<h2 id="8.-Visualization-design-notes">8. Visualization design notes<a class="anchor-link" href="#8.-Visualization-design-notes">¶</a></h2><p>Six visualizations. Viz 1–5 are built around one question: how does the United States compare with other large high-income countries? Viz 6 places the United States in the world as a whole. All use the agreed 2010–2024 window and one color convention: red for the United States, blue for its peers, gray for all other countries (Viz 6 adds black for the world as a whole). Viz 1, 2 and 3 go into the group report; Viz 6 is for the presentation; Viz 4 and 5 are backups. All six are drawn in section 6 and saved in section 6a. Ideas we considered but did not develop are listed at the end.</p>
 <h3 id="Viz-1-%E2%80%94-Is-the-US-high-or-low-among-its-peers?--(report-figure;-section-6)">Viz 1 — Is the US high or low among its peers?  (report figure; section 6)<a class="anchor-link" href="#Viz-1-%E2%80%94-Is-the-US-high-or-low-among-its-peers?--(report-figure;-section-6)">¶</a></h3><p><strong>Statement:</strong> Among nine large high-income countries, the United States has the highest homicide rate, three or more times that of every peer.</p>
 <ul>
 <li><strong>Variables:</strong> <code>country</code>, mean <code>hom_rate</code> (and <code>robbery_rate</code>, <code>burglary_rate</code>) for 2020–2024; filter to the US and its peers. New variable: a US / peer flag.</li>
 <li><strong>Encodings:</strong> y = country (ranked), x = rate per 100,000, color = US vs peer.</li>
 <li><strong>Chart type:</strong> ranked dot plot.</li>
-<li><strong>Design:</strong> US in red and bold, peers blue, log axis because rates range from 0.2 to 6.4 per 100,000; one highlight color used consistently across all five charts.</li>
+<li><strong>Design:</strong> US in red and bold, peers blue, log axis because rates range from 0.2 to 6.4 per 100,000; one highlight color used consistently across all six charts.</li>
 </ul>
 <h3 id="Viz-2-%E2%80%94-Is-the-US-following-the-same-trend-as-its-peers?--(report-figure;-section-6)">Viz 2 — Is the US following the same trend as its peers?  (report figure; section 6)<a class="anchor-link" href="#Viz-2-%E2%80%94-Is-the-US-following-the-same-trend-as-its-peers?--(report-figure;-section-6)">¶</a></h3><p><strong>Statement:</strong> Since 2010 homicide has fallen or stayed flat in seven of the eight peer countries but risen by about 30% in the United States.</p>
 <ul>
@@ -14076,7 +14565,14 @@ United States    2
 <li><strong>Chart type:</strong> 100% stacked horizontal bar (grouped bars if absolute rates matter more than mix).</li>
 <li><strong>Design:</strong> fixed segment order, offense colors (teal for property, orange for violent) kept clear of the red and blue used for the US and its peers, US label highlighted, strong caveat that recorded crime mixes reflect definitions and reporting; possibly restrict to peers with similar recording practices.</li>
 </ul>
-<h3 id="Ideas-explored-but-not-made-final">Ideas explored but not made final<a class="anchor-link" href="#Ideas-explored-but-not-made-final">¶</a></h3><p>Regional differences and trends, the highest and lowest countries, change over the window, and whether the violent-crime measures agree were explored in section 5a (Explorations 1–6). Each design trial for Viz 1–5 is in section 6, just before its final figure.</p>
+<h3 id="Viz-6-%E2%80%94-How-has-homicide-changed-around-the-world,-and-where-does-the-US-sit?--(presentation-figure;-section-6)">Viz 6 — How has homicide changed around the world, and where does the US sit?  (presentation figure; section 6)<a class="anchor-link" href="#Viz-6-%E2%80%94-How-has-homicide-changed-around-the-world,-and-where-does-the-US-sit?--(presentation-figure;-section-6)">¶</a></h3><p><strong>Statement:</strong> Homicide fell in every world region except Oceania between 2010 and 2024; the United States sits near the world average, far below the Americas and Africa but more than twice the rate of Europe and Asia.</p>
+<ul>
+<li><strong>Variables:</strong> UNODC's estimated homicide rate for each world region and the world, 2010–2024 (second sheet of the homicide workbook); US <code>hom_rate</code> from the country panel.</li>
+<li><strong>Encodings:</strong> x = year, y = rate (log), one line per series, color and line width = region / world / United States.</li>
+<li><strong>Chart type:</strong> multiple-line chart.</li>
+<li><strong>Design:</strong> regions in gray with direct labels showing the latest rate, the world in black, the US in red; log y axis; UNODC estimates instead of medians of reporting countries, so every year covers the same countries.</li>
+</ul>
+<h3 id="Ideas-explored-but-not-made-final">Ideas explored but not made final<a class="anchor-link" href="#Ideas-explored-but-not-made-final">¶</a></h3><p>Regional differences, the highest and lowest countries, change over the window, and whether the violent-crime measures agree were explored in section 5a (Explorations 1–6). The regional trends (Exploration 3) became Viz 6, using UNODC's estimates instead of country medians. Each design trial for Viz 1–6 is in section 6, just before its final figure.</p>
 <h3 id="Ideas-not-developed">Ideas not developed<a class="anchor-link" href="#Ideas-not-developed">¶</a></h3><p>Considered during the project but not built.</p>
 <ul>
 <li><strong>A. Firearms and homicide:</strong> scatterplot of firearm share against homicide rate.</li>
@@ -14097,7 +14593,7 @@ United States    2
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="9.-References">9. References<a class="anchor-link" href="#9.-References">¶</a></h2><p><strong>Data sets</strong></p>
 <p>United Nations Office on Drugs and Crime. (2026a). <em>UNODC Research – Data Portal: Violent Crime &amp; Sexual Violence</em>. <a href="https://data.unodc.org/datareport/violent-offences">https://data.unodc.org/datareport/violent-offences</a>  (file: <code>data/data_cts_violent_and_sexual_crime.xlsx</code>)</p>
-<p>United Nations Office on Drugs and Crime. (2026b). <em>UNODC Research – Data Portal: Intentional Homicide</em>. <a href="https://data.unodc.org/datareport/hom-victim">https://data.unodc.org/datareport/hom-victim</a>  (file: <code>data/data_cts_intentional_homicide.xlsx</code>, sheet <code>data_cts_intentional_homicide</code>)</p>
+<p>United Nations Office on Drugs and Crime. (2026b). <em>UNODC Research – Data Portal: Intentional Homicide</em>. <a href="https://data.unodc.org/datareport/hom-victim">https://data.unodc.org/datareport/hom-victim</a>  (file: <code>data/data_cts_intentional_homicide.xlsx</code>, sheets <code>data_cts_intentional_homicide</code> and <code>data_cts_homicide_reg_estimates</code>)</p>
 <p>United Nations Office on Drugs and Crime. (2026c). <em>UNODC Research – Data Portal: Corruption and Economic Crime</em>. <a href="https://data.unodc.org/datareport/econ-corruption">https://data.unodc.org/datareport/econ-corruption</a>  (file: <code>data/data_cts_corruption_and_economic_crime.xlsx</code>)</p>
 <p>World Bank. (2026). <em>World Development Indicators</em>. Retrieved November 14, 2026, from <a href="https://api.worldbank.org">https://api.worldbank.org</a>  (file: <code>data/worldbank_indicators_2000_2024.csv</code>, built by <code>code/fetch_worldbank.py</code>)</p>
 </div>
