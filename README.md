@@ -59,6 +59,7 @@ seattle-crime-analysis/
 │   └── world.html             # Updated scatterplots
 │   └── index.html             # Updated scatterplots
 │   └── national-eda.html
+│   └── presentation.pdf       # PDF download of the final presentation slide deck
 │
 ├── reports/
 │   ├── Final_Report.pdf             # Formal report with 10 visualizations and design justification
