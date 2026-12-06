@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"grid": false}, "axisX": {"labelAngle": 0}}, "vconcat": [{"layer": [{"mark": {"type": "line"}, "encoding": {"color": {"condition": {"test": "(datum['Offense Sub Category'] === 'HOMICIDE')", "value": "#AA0000"}, "value": "#BFBFBF"}, "detail": {"field": "Offense Sub Category", "type": "nominal"}, "x": {"field": "Year", "type": "ordinal"}, "y": {"field": "Incident_Count", "type": "quantitative"}}, "title": "Violent crime by type in Seattle"}, {"mark": {"type": "circle"}, "encoding": {"color": {"condition": {"test": "(datum['Offense Sub Category'] === 'HOMICIDE')", "value": "#AA0000"}, "value": "#BFBFBF"}, "detail": {"field": "Offense Sub Category", "type": "nominal"}, "x": {"field": "Year", "type": "ordinal"}, "y": {"field": "Incident_Count", "type": "quantitative"}}}, {"mark": {"type": "text", "align": "left", "dx": 10}, "encoding": {"color": {"condition": {"test": "(datum['Offense Sub Category'] === 'HOMICIDE')", "value": "#AA0000"}, "value": "lightslategray"}, "text": {"field": "Offense Sub Category", "type": "nominal"}, "x": {"field": "Year", "type": "ordinal"}, "y": {"field": "Incident_Count", "title": "Incident Count", "type": "quantitative"}}, "transform": [{"window": [{"op": "rank", "field": "", "as": "rank"}], "groupby": ["Offense Sub Category"], "sort": [{"field": "Year", "order": "descending"}]}, {"filter": "(datum.rank === 1)"}]}], "width": 600}, {"layer": [{"mark": {"type": "line", "color": "#AA0000"}, "encoding": {"x": {"field": "Year", "type": "ordinal"}, "y": {"field": "Incident_Count", "title": "Homicides", "type": "quantitative"}}, "title": "Homicides over time in Seattle", "transform": [{"filter": "(datum['Offense Sub Category'] === 'HOMICIDE')"}]}, {"mark": {"type": "circle", "color": "#AA0000"}, "encoding": {"x": {"field": "Year", "type": "ordinal"}, "y": {"field": "Incident_Count", "type": "quantitative"}}, "transform": [{"filter": "(datum['Offense Sub Category'] === 'HOMICIDE')"}]}], "width": 600}], "data": {"name": "data-69e6fb212997fa0bea8092d3018d49a2"}, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-69e6fb212997fa0bea8092d3018d49a2": [{"Year": 2010, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 1763}, {"Year": 2010, "Offense Sub Category": "HOMICIDE", "Incident_Count": 22}, {"Year": 2010, "Offense Sub Category": "RAPE", "Incident_Count": 133}, {"Year": 2010, "Offense Sub Category": "ROBBERY", "Incident_Count": 1433}, {"Year": 2011, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 1819}, {"Year": 2011, "Offense Sub Category": "HOMICIDE", "Incident_Count": 22}, {"Year": 2011, "Offense Sub Category": "RAPE", "Incident_Count": 145}, {"Year": 2011, "Offense Sub Category": "ROBBERY", "Incident_Count": 1431}, {"Year": 2012, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 1966}, {"Year": 2012, "Offense Sub Category": "HOMICIDE", "Incident_Count": 25}, {"Year": 2012, "Offense Sub Category": "RAPE", "Incident_Count": 183}, {"Year": 2012, "Offense Sub Category": "ROBBERY", "Incident_Count": 1462}, {"Year": 2013, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 1812}, {"Year": 2013, "Offense Sub Category": "HOMICIDE", "Incident_Count": 19}, {"Year": 2013, "Offense Sub Category": "RAPE", "Incident_Count": 178}, {"Year": 2013, "Offense Sub Category": "ROBBERY", "Incident_Count": 1611}, {"Year": 2014, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 2033}, {"Year": 2014, "Offense Sub Category": "HOMICIDE", "Incident_Count": 23}, {"Year": 2014, "Offense Sub Category": "RAPE", "Incident_Count": 180}, {"Year": 2014, "Offense Sub Category": "ROBBERY", "Incident_Count": 1588}, {"Year": 2015, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 2124}, {"Year": 2015, "Offense Sub Category": "HOMICIDE", "Incident_Count": 26}, {"Year": 2015, "Offense Sub Category": "RAPE", "Incident_Count": 167}, {"Year": 2015, "Offense Sub Category": "ROBBERY", "Incident_Count": 1553}, {"Year": 2016, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 2231}, {"Year": 2016, "Offense Sub Category": "HOMICIDE", "Incident_Count": 20}, {"Year": 2016, "Offense Sub Category": "RAPE", "Incident_Count": 286}, {"Year": 2016, "Offense Sub Category": "ROBBERY", "Incident_Count": 1565}, {"Year": 2017, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 2565}, {"Year": 2017, "Offense Sub Category": "HOMICIDE", "Incident_Count": 27}, {"Year": 2017, "Offense Sub Category": "RAPE", "Incident_Count": 301}, {"Year": 2017, "Offense Sub Category": "ROBBERY", "Incident_Count": 1548}, {"Year": 2018, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 2771}, {"Year": 2018, "Offense Sub Category": "HOMICIDE", "Incident_Count": 32}, {"Year": 2018, "Offense Sub Category": "RAPE", "Incident_Count": 323}, {"Year": 2018, "Offense Sub Category": "ROBBERY", "Incident_Count": 1710}, {"Year": 2019, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 2741}, {"Year": 2019, "Offense Sub Category": "HOMICIDE", "Incident_Count": 36}, {"Year": 2019, "Offense Sub Category": "RAPE", "Incident_Count": 439}, {"Year": 2019, "Offense Sub Category": "ROBBERY", "Incident_Count": 1557}, {"Year": 2020, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 2686}, {"Year": 2020, "Offense Sub Category": "HOMICIDE", "Incident_Count": 53}, {"Year": 2020, "Offense Sub Category": "RAPE", "Incident_Count": 326}, {"Year": 2020, "Offense Sub Category": "ROBBERY", "Incident_Count": 1496}, {"Year": 2021, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 3374}, {"Year": 2021, "Offense Sub Category": "HOMICIDE", "Incident_Count": 43}, {"Year": 2021, "Offense Sub Category": "RAPE", "Incident_Count": 338}, {"Year": 2021, "Offense Sub Category": "ROBBERY", "Incident_Count": 1766}, {"Year": 2022, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 3584}, {"Year": 2022, "Offense Sub Category": "HOMICIDE", "Incident_Count": 53}, {"Year": 2022, "Offense Sub Category": "RAPE", "Incident_Count": 365}, {"Year": 2022, "Offense Sub Category": "ROBBERY", "Incident_Count": 1767}, {"Year": 2023, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 3388}, {"Year": 2023, "Offense Sub Category": "HOMICIDE", "Incident_Count": 65}, {"Year": 2023, "Offense Sub Category": "RAPE", "Incident_Count": 352}, {"Year": 2023, "Offense Sub Category": "ROBBERY", "Incident_Count": 1711}, {"Year": 2024, "Offense Sub Category": "AGGRAVATED ASSAULT", "Incident_Count": 3381}, {"Year": 2024, "Offense Sub Category": "HOMICIDE", "Incident_Count": 55}, {"Year": 2024, "Offense Sub Category": "RAPE", "Incident_Count": 404}, {"Year": 2024, "Offense Sub Category": "ROBBERY", "Incident_Count": 1722}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
