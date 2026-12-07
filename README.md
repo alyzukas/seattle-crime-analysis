@@ -87,27 +87,11 @@ seattle-crime-analysis/
 
 ---
 
-## Visualizations
-( to be updated after final visualizations have been built )
-
-| Number | Visualization | Questions it answers |
-| --- | --- | --- |
-| 1 | ...enter title | ... enter question |
-| b | ...enter title | ... enter question |
-| b | ...enter title | ... enter question |
-| 10 | ...enter title | ... enter question |
-
-
-
-
----
-
 ## Tools & Technologies
 
-- Python (pandas, NumPy, matplotlib, seaborn, plotly)
+- Python (pandas, NumPy, Altair)
 - Google Colab / Jupyter Notebook
 - GitHub & GitHub Pages
-- ... add other tools
   
 ---
 
@@ -117,7 +101,6 @@ seattle-crime-analysis/
 - Offense categories and definitions vary across sources, so some categories were grouped or standardized for comparison
 - Peer cities are chosen on a limited set of ACS characteristics; other factors (policing, policy) also affect crime
 - ACS 5-year estimates are averages over a period, not single-year values
-- ... add any gaps in global data
 
 ---
 
