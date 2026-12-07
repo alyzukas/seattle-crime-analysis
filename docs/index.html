@@ -38,6 +38,7 @@
     .code-btn { flex-shrink: 0; background: rgba(255,255,255,0.18); color: #fff; text-decoration: none; font-size: 0.85rem;
                 font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.5); }
     .code-btn:hover, .code-btn:focus { background: rgba(255,255,255,0.32); }
+    .code-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 
     /* chart tiles */
     .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; padding: 16px; }
@@ -92,13 +93,16 @@
 
   <!-- ================= MILESTONE 2 ================= -->
   <h2 class="milestone">Milestone 2: Final Visualizations</h2>
-  <p class="sub">Select a chart to enlarge it. Charts load automatically from the project's figures folder.</p>
+  <p class="sub">Select a chart to enlarge it. Code buttons open each notebook on GitHub.</p>
 
   <div class="dashboard">
     <section class="panel seattle">
       <div class="panel-head">
         <div><h3>Seattle</h3><span>City level · Seattle Police Department data</span></div>
-        <a class="code-btn" href="seattle-analysis.html">View code &rarr;</a>
+        <div class="code-btns">
+          <a class="code-btn" href="https://github.com/gpskentzos/DATA5310-FinalProject/blob/main/code/SeattleLineAndMap.ipynb" target="_blank" rel="noopener">Line &amp; map code &rarr;</a>
+          <a class="code-btn" href="https://github.com/gpskentzos/DATA5310-FinalProject/blob/main/code/SeattleScatter.ipynb" target="_blank" rel="noopener">Scatter code &rarr;</a>
+        </div>
       </div>
       <div class="gallery" data-folder="seattle"></div>
     </section>
@@ -106,7 +110,7 @@
     <section class="panel national">
       <div class="panel-head">
         <div><h3>United States</h3><span>National level · Seattle vs. its five most similar cities</span></div>
-        <a class="code-btn" href="national-analysis.html">View code &rarr;</a>
+        <a class="code-btn" href="https://github.com/gpskentzos/DATA5310-FinalProject/blob/main/code/national-analysis.ipynb" target="_blank" rel="noopener">View code &rarr;</a>
       </div>
       <div class="gallery" data-folder="national"></div>
     </section>
@@ -114,7 +118,7 @@
     <section class="panel world">
       <div class="panel-head">
         <div><h3>World</h3><span>Global level · U.S. vs. peer countries and world regions</span></div>
-        <a class="code-btn" href="world-analysis.html">View code &rarr;</a>
+        <a class="code-btn" href="https://github.com/gpskentzos/DATA5310-FinalProject/blob/main/code/international-crime-eda.ipynb" target="_blank" rel="noopener">View code &rarr;</a>
       </div>
       <div class="gallery" data-folder="world"></div>
     </section>
@@ -167,135 +171,4 @@
       'peer_cities.png':         "Seattle's five most similar U.S. cities",
       'property_vs_violent.png': 'Seattle has less violent crime than its property crime level would predict (2024)',
       'peers_rank_2024.png':     'Seattle is mid-pack on violent crime but 2nd on property crime among its peers (2024)',
-      'peers_trend.png':         "Seattle's property crime has been high for a decade; its violent crime rose after 2019",
-      'peers_by_crime_type.png': 'Seattle has the highest burglary rate among its peer cities (2024)',
-      // World
-      'world-1-homicide-ranked.png':            'Homicide rate: United States vs. eight peer countries',
-      'world-2-homicide-trend.png':             'Homicide rate over time: United States vs. peer countries, 2010–2024',
-      'world-3-homicide-income-inequality.png': 'Homicide vs. income and inequality, country averages 2010–2024',
-      'world-6-homicide-by-region.png':         'Homicide rate by world region'
-    };
-    const ORDER = Object.keys(FIGURES);
-
-    const isImage = n => /\.(png|jpe?g|svg|gif|webp)$/i.test(n);
-    const isChartPage = n => /\.html?$/i.test(n);
-
-    function panelFor(name) {
-      const n = name.toLowerCase();
-      if (n.startsWith('seattle')) return 'seattle';
-      if (n.startsWith('world')) return 'world';
-      return isImage(name) ? 'national' : null;
-    }
-    function captionFrom(name) {
-      if (FIGURES[name]) return FIGURES[name];
-      return name.replace(/\.[^.]+$/, '').replace(/^(world[-_])?\d+[-_\s]*/i, '')
-                 .replace(/[_\-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
-    }
-    function rank(name) {
-      const i = ORDER.indexOf(name);
-      return i === -1 ? 1000 : i;
-    }
-
-    // ---- enlarged view ----
-    const box = document.getElementById('lightbox');
-    const boxImg = document.getElementById('lightbox-img');
-    const boxFrame = document.getElementById('lightbox-frame');
-    const boxCap = document.getElementById('lightbox-cap');
-    let lastTile = null;
-    function openBox(fig, tile) {
-      if (fig.html) {
-        boxImg.hidden = true; boxFrame.hidden = false; boxFrame.srcdoc = fig.html;
-      } else {
-        boxFrame.hidden = true; boxImg.hidden = false; boxImg.src = fig.url; boxImg.alt = fig.caption;
-      }
-      boxCap.textContent = fig.caption;
-      lastTile = tile; box.classList.add('open');
-      document.getElementById('lightbox-close').focus();
-    }
-    function closeBox() {
-      box.classList.remove('open'); boxImg.src = ''; boxFrame.srcdoc = '';
-      if (lastTile) lastTile.focus();
-    }
-    document.getElementById('lightbox-close').addEventListener('click', closeBox);
-    box.addEventListener('click', e => { if (e.target === box) closeBox(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) closeBox(); });
-
-    // shrink live chart previews to fit their tile
-    function fitLive() {
-      document.querySelectorAll('.thumb.live').forEach(t => {
-        const f = t.querySelector('iframe');
-        const scale = Math.min(t.clientWidth / 1000, t.clientHeight / 680);
-        f.style.transform = `scale(${scale})`;
-      });
-    }
-    window.addEventListener('resize', fitLive);
-
-    function makeTile(fig) {
-      const tile = document.createElement('figure');
-      tile.className = 'tile';
-      tile.tabIndex = 0;
-      tile.setAttribute('role', 'button');
-      tile.setAttribute('aria-label', 'Enlarge chart: ' + fig.caption);
-
-      const thumb = document.createElement('div');
-      thumb.className = 'thumb';
-      if (fig.html) {
-        thumb.classList.add('live');
-        const frame = document.createElement('iframe');
-        frame.setAttribute('tabindex', '-1');
-        frame.title = fig.caption;
-        frame.srcdoc = fig.html;
-        const badge = document.createElement('span');
-        badge.className = 'live-badge';
-        badge.textContent = 'Interactive';
-        thumb.append(frame, badge);
-      } else {
-        const img = document.createElement('img');
-        img.loading = 'lazy'; img.src = fig.url; img.alt = fig.caption;
-        thumb.append(img);
-      }
-      const cap = document.createElement('figcaption');
-      cap.textContent = fig.caption;
-      tile.append(thumb, cap);
-
-      tile.addEventListener('click', () => openBox(fig, tile));
-      tile.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(fig, tile); }
-      });
-      return tile;
-    }
-
-    async function buildDashboard() {
-      const galleries = {};
-      document.querySelectorAll('.gallery').forEach(g => galleries[g.dataset.folder] = g);
-      try {
-        const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FOLDER}?ref=${BRANCH}`);
-        if (!res.ok) throw new Error(res.status);
-        const files = (await res.json())
-          .filter(f => f.type === 'file')
-          .filter(f => !HIDE.includes(f.name) && !/backup/i.test(f.name))
-          .filter(f => isImage(f.name) || (isChartPage(f.name) && panelFor(f.name) === 'seattle'))
-          .sort((a, b) => rank(a.name) - rank(b.name) ||
-                          a.name.localeCompare(b.name, undefined, { numeric: true }));
-
-        for (const f of files) {
-          const panel = panelFor(f.name);
-          if (!panel || !galleries[panel]) continue;
-          const fig = { url: f.download_url, caption: captionFrom(f.name) };
-          if (isChartPage(f.name)) {
-            fig.html = await (await fetch(f.download_url)).text();   // interactive Altair chart
-          }
-          galleries[panel].append(makeTile(fig));
-        }
-      } catch (err) {
-        console.error('Could not load figures:', err);
-      }
-      Object.values(galleries).forEach(g => {
-        if (!g.children.length) g.innerHTML = '<p class="note">Charts coming soon.</p>';
-      });
-      fitLive();
-    }
-    buildDashboard();
-  </script>
-</body>
-</html>
+      'peers_trend.png':         "Seattle's property crime has been high for a decade; its violent crime
