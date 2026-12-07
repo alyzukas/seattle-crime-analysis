@@ -9,15 +9,20 @@
            max-width: 760px; margin: 0 auto; padding: 48px 16px; line-height: 1.5; }
     h1 { font-size: 1.8rem; margin-bottom: 4px; }
     .sub { color: #666; margin-top: 0; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 32px; padding: 0; list-style: none; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 16px; padding: 0; list-style: none; }
     .cards a { display: block; height: 100%; box-sizing: border-box; padding: 20px; background: #fff; border: 1px solid #ddd;
                border-radius: 8px; text-decoration: none; color: inherit; }
     .cards a:hover, .cards a:focus { border-color: #4c72b0; }
     .cards h2 { font-size: 1.15rem; margin: 0 0 6px; color: #4c72b0; }
     .cards p { margin: 0; font-size: 0.95rem; color: #555; }
+    .scales { margin-top: -8px; }
+
+    /* milestone headings */
+    .milestone { font-size: 1.4rem; margin: 56px 0 4px; padding-top: 24px; border-top: 2px solid #4c72b0; }
+    .milestone:first-of-type { margin-top: 40px; }
 
     /* top visualization ideas */
-    .section { font-size: 1.3rem; margin: 48px 0 4px; }
+    .section { font-size: 1.2rem; margin: 40px 0 4px; }
     .viz { list-style: none; padding: 0; margin-top: 16px; counter-reset: viz; }
     .viz li { counter-increment: viz; background: #fff; border: 1px solid #ddd; border-radius: 8px;
               padding: 16px 20px; margin-bottom: 12px; }
@@ -34,18 +39,40 @@
   </style>
 </head>
 <body>
-  
+
   <h1>Crime Analysis at Three Scales</h1>
   <p class="sub">DATA 5310 Data Visualization @ Seattle University. Fall 2026. Final project.</p>
-  <p>Please view the file storage for this project here:<a href="https://github.com/gpskentzos/DATA5310-FinalProject/">DATA-5310-Final-Github</a> </p>
-  
-  <h2 class="section">Milestone 1: Data Cleaning, EDA, and Visualization Brainstorm</h2>
-  <p class="sub">Our group looked at crime data from 2010 to 2024 at three scales.</p>
+  <p>Our group looked at crime data from 2010 to 2024 at three scales:</p>
   <ul class="scales">
     <li>Seattle (city level)</li>
     <li>The United States (national level)</li>
     <li>The World (global level)</li>
   </ul>
+  <p>View the file storage for this project here: <a href="https://github.com/gpskentzos/DATA5310-FinalProject/">DATA 5310 Final Project on GitHub</a></p>
+
+  <!-- ============ MILESTONE 2 ============ -->
+  <h2 class="milestone">Milestone 2: Final Analysis and Visualizations</h2>
+  <p class="sub">Final code and polished visualizations for each scale.</p>
+
+  <!-- Change each href to the exact name of that person's final .html file. -->
+  <ul class="cards">
+    <li><a href="seattle-analysis.html">
+      <h2>Seattle</h2>
+      <p>Violent crime trends, homicide, and crime across Seattle neighborhoods.</p>
+    </a></li>
+    <li><a href="national-analysis.html">
+      <h2>United States</h2>
+      <p>Seattle compared with its five most similar U.S. cities.</p>
+    </a></li>
+    <li><a href="world-analysis.html">
+      <h2>World</h2>
+      <p>U.S. homicide compared with peer countries and world regions.</p>
+    </a></li>
+  </ul>
+
+  <!------- MILESTONE 1 ------->
+  <h2 class="milestone">Milestone 1: Data Cleaning, EDA, and Visualization Brainstorm</h2>
+  <p class="sub">Data preparation and exploratory analysis for each scale.</p>
 
   <!-- To add or rename a section, copy one <li> block and change the file name, title and description. -->
   <ul class="cards">
@@ -59,21 +86,20 @@
     </a></li>
     <li><a href="world.html">
       <h2>World</h2>
-      <p>Crime data in the United Nations via World Bank data.</p>
+      <p>Crime data from the United Nations and World Bank.</p>
     </a></li>
   </ul>
 
- <p>Please see here to view further data preparations for the National datasets:</p>
-  <!-- To add or rename a section, copy one <li> block and change the file name, title and description. -->
+  <p>Further data preparation for the national datasets:</p>
   <ul class="cards">
     <li><a href="national-data-prep.html">
       <h2>U.S. Data Prep</h2>
-      <p>Full data preparations used to clean the U.S. census and crime data.</p>
+      <p>Full data preparation used to clean the U.S. Census and crime data.</p>
     </a></li>
   </ul>
 
-  <h3 class="section">Top visualization ideas</h2>
-  <p class="sub">The charts we plan to build first.</p>
+  <h3 class="section">Top visualization ideas</h3>
+  <p class="sub">The charts we planned to build first.</p>
 
   <!-- To change the top ideas, edit or copy one <li> block below. -->
   <ol class="viz">
@@ -99,7 +125,7 @@
     </li>
   </ol>
 
-  <p class="more">Please see all visual options here: <a href="visuals.html">All visualization ideas &rarr;</a></p>
+  <p class="more">See all visualization ideas here: <a href="visuals.html">All visualization ideas &rarr;</a></p>
 
   <footer>Charts are interactive and need an internet connection to load.</footer>
 </body>
