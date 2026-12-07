@@ -50,31 +50,153 @@
   </ul>
   <p>View the file storage for this project here: <a href="https://github.com/gpskentzos/DATA5310-FinalProject/">DATA 5310 Final Project on GitHub</a></p>
 
-  <!-- ============ MILESTONE 2 ============ -->
+  <!-----  MILESTONE 2 ------>
   <h2 class="milestone">Milestone 2: Final Analysis and Visualizations</h2>
   <p class="sub">Final code and polished visualizations for each scale.</p>
 
-  <!-- Change each href to the exact name of that person's final .html file. -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DATA 5310 Final Project: Crime at Three Scales</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #222; background: #fafafa;
+           max-width: 900px; margin: 0 auto; padding: 48px 16px; line-height: 1.5; }
+    h1 { font-size: 1.8rem; margin-bottom: 4px; }
+    .sub { color: #666; margin-top: 0; }
+    .scales { margin-top: -8px; }
+
+    /* milestone + scale headings */
+    .milestone { font-size: 1.4rem; margin: 56px 0 4px; padding-top: 24px; border-top: 2px solid #4c72b0; }
+    .scale { font-size: 1.2rem; margin: 40px 0 12px; color: #4c72b0; }
+
+    /* visuals */
+    .figure { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 0 0 16px; }
+    .figure img { width: 100%; height: auto; display: block; }
+    .figure figcaption { font-size: 0.92rem; color: #555; margin-top: 10px; }
+
+    /* code cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 16px; padding: 0; list-style: none; }
+    .cards a { display: block; height: 100%; box-sizing: border-box; padding: 20px; background: #fff; border: 1px solid #ddd;
+               border-radius: 8px; text-decoration: none; color: inherit; }
+    .cards a:hover, .cards a:focus { border-color: #4c72b0; }
+    .cards h2 { font-size: 1.1rem; margin: 0 0 6px; color: #4c72b0; }
+    .cards p { margin: 0; font-size: 0.95rem; color: #555; }
+    .code-card a { border-left: 4px solid #4c72b0; }
+
+    /* top visualization ideas */
+    .section { font-size: 1.2rem; margin: 40px 0 4px; }
+    .viz { list-style: none; padding: 0; margin-top: 16px; counter-reset: viz; }
+    .viz li { counter-increment: viz; background: #fff; border: 1px solid #ddd; border-radius: 8px;
+              padding: 16px 20px; margin-bottom: 12px; }
+    .viz h3 { font-size: 1.02rem; margin: 0 0 4px; color: #4c72b0; }
+    .viz h3::before { content: counter(viz) ". "; }
+    .viz p { margin: 0; font-size: 0.95rem; color: #555; }
+    .tag { display: inline-block; font-size: 0.75rem; color: #4c72b0; border: 1px solid #c9d5ea;
+           border-radius: 10px; padding: 0 8px; margin-left: 6px; vertical-align: middle; font-weight: normal; }
+    .more { margin-top: 16px; }
+    .more a { color: #4c72b0; font-weight: 600; text-decoration: none; }
+    .more a:hover { text-decoration: underline; }
+
+    footer { margin-top: 40px; font-size: 0.85rem; color: #777; }
+  </style>
+</head>
+<body>
+
+  <h1>Crime Analysis at Three Scales</h1>
+  <p class="sub">DATA 5310 Data Visualization @ Seattle University. Fall 2026. Final project.</p>
+  <p>Our group looked at crime data from 2010 to 2024 at three scales:</p>
+  <ul class="scales">
+    <li>Seattle (city level)</li>
+    <li>The United States (national level)</li>
+    <li>The World (global level)</li>
+  </ul>
+  <p>View the file storage for this project here: <a href="https://github.com/gpskentzos/DATA5310-FinalProject/">DATA 5310 Final Project on GitHub</a></p>
+
+  <!-------------MILESTONE 2 --------->
+  <h2 class="milestone">Milestone 2: Final Visualizations</h2>
+  <p class="sub">Our final charts for each scale. Select a code card to see how each chart was built.</p>
+
+  <!-- ---------- SEATTLE ---------- -->
+  <!-- Jennifer: change the image file names and captions to match your charts -->
+  <h3 class="scale">Seattle</h3>
+
+  <figure class="figure">
+    <img src="images/seattle_violent_trend.png" alt="Violent crime by type in Seattle, 2010 to 2024">
+    <figcaption>Violent crime by offense type and annual homicide trend in Seattle, 2010–2024.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="images/seattle_map.png" alt="Map of crime rate by census block group in Seattle">
+    <figcaption>Crime rate is not evenly distributed across Seattle's census block groups.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="images/seattle_poverty_crime.png" alt="Poverty rate against crime rate for Seattle census block groups">
+    <figcaption>Seattle census block groups by poverty rate and crime rate, with a trend line.</figcaption>
+  </figure>
+
   <ul class="cards">
-    <li><a href="seattle-analysis.html">
-      <h2>Seattle</h2>
-      <p>Violent crime trends, homicide, and crime across Seattle neighborhoods.</p>
-    </a></li>
-    <li><a href="national-analysis.html">
-      <h2>United States</h2>
-      <p>Seattle compared with its five most similar U.S. cities.</p>
-    </a></li>
-    <li><a href="world-analysis.html">
-      <h2>World</h2>
-      <p>U.S. homicide compared with peer countries and world regions.</p>
+    <li class="code-card"><a href="seattle-analysis.html">
+      <h2>View Seattle code &rarr;</h2>
+      <p>Code used to build the Seattle visualizations.</p>
     </a></li>
   </ul>
 
-  <!------- MILESTONE 1 ------->
+  <!-- ---------- UNITED STATES ---------- -->
+  <h3 class="scale">United States</h3>
+
+  <figure class="figure">
+    <img src="images/property_vs_violent.png" alt="Violent against property crime rates for U.S. cities over 100,000, with Seattle and its peers labeled">
+    <figcaption>Seattle has less violent crime than its property crime level would predict (U.S. cities over 100,000, 2024).</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="images/peers_rank_2024.png" alt="Violent and property crime rates for Seattle and its five peer cities, 2024">
+    <figcaption>Compared with its five most similar cities, Seattle is mid-pack on violent crime but second on property crime (2024).</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="images/peers_trend.png" alt="Violent and property crime rates over time for Seattle and its peer cities">
+    <figcaption>Seattle's property crime has been high for a decade; its violent crime rose after 2019.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="images/peers_by_crime_type.png" alt="Seven crime types for Seattle and its peer cities, with Seattle's value marked">
+    <figcaption>Seattle has the highest burglary rate among its peer cities (2024).</figcaption>
+  </figure>
+
+  <ul class="cards">
+    <li class="code-card"><a href="national-analysis.html">
+      <h2>View U.S. code &rarr;</h2>
+      <p>Peer-city selection and comparison charts.</p>
+    </a></li>
+  </ul>
+
+  <!-- ---------- WORLD ---------- -->
+  <!-- Paul: change the image file names and captions to match your charts -->
+  <h3 class="scale">World</h3>
+
+  <figure class="figure">
+    <img src="images/world_peer_rates.png" alt="Homicide, robbery and burglary rates for the United States and eight peer countries">
+    <figcaption>Homicide, robbery and burglary rates, United States and eight peer countries, 2020–2024 average.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="images/world_homicide_trend.png" alt="Homicide rate over time for the United States and eight peer countries">
+    <figcaption>Homicide rate, United States and eight peer countries, 2010–2024.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="images/world_income_inequality.png" alt="Homicide rate against GDP per capita and income inequality by country">
+    <figcaption>Homicide rate against GDP per capita and income inequality, country averages 2010–2024.</figcaption>
+  </figure>
+
+  <ul class="cards">
+    <li class="code-card"><a href="world-analysis.html">
+      <h2>View World code &rarr;</h2>
+      <p>Code used to build the international visualizations.</p>
+    </a></li>
+  </ul>
+
+  <!-------- MILESTONE 1 ------->
   <h2 class="milestone">Milestone 1: Data Cleaning, EDA, and Visualization Brainstorm</h2>
   <p class="sub">Data preparation and exploratory analysis for each scale.</p>
 
-  <!-- To add or rename a section, copy one <li> block and change the file name, title and description. -->
   <ul class="cards">
     <li><a href="Seattle.html">
       <h2>Seattle</h2>
@@ -88,10 +210,6 @@
       <h2>World</h2>
       <p>Crime data from the United Nations and World Bank.</p>
     </a></li>
-  </ul>
-
-  <p>Further data preparation for the national datasets:</p>
-  <ul class="cards">
     <li><a href="national-data-prep.html">
       <h2>U.S. Data Prep</h2>
       <p>Full data preparation used to clean the U.S. Census and crime data.</p>
@@ -101,7 +219,6 @@
   <h3 class="section">Top visualization ideas</h3>
   <p class="sub">The charts we planned to build first.</p>
 
-  <!-- To change the top ideas, edit or copy one <li> block below. -->
   <ol class="viz">
     <li>
       <h3>How is each type of crime trending in Seattle?<span class="tag">Seattle</span></h3>
