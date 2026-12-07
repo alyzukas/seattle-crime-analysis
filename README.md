@@ -47,10 +47,11 @@ seattle-crime-analysis/
 │   └── fetch_worldbank.py                      # Updated world data code for project (Paul)
 │   └── national-prep.ipynb                     # National Level Data Preparaton (Alyssa)
 │   └── national-eda.ipynb                      # National Level Data EDA (Alyssa)
+│   └── national-analysis.ipynb                 # Peer City Comparison and Final Visualizations (Alyssa)
 │   
 │  
 │
-├── figures/                         # Exported final visualizations (PNG / HTML)
+├── figures/                 # Long list of all final visualizations
 │
 ├── docs/                           
 │   ├── .nojekyll              # Updated world data code for project
