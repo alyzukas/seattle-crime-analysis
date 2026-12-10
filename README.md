@@ -22,7 +22,7 @@ All visualizations, code, and write-ups are published on the project's GitHub Pa
   - Exploratory data analysis (EDA) in Python
   - Data cleaning, filtering, and merging across multiple sources
   - Peer-city selection using U.S. Census ACS demographic and economic characteristics
-  -Build geographic and comparative visualizations using Altair, GeoPandas. MatPlotLib, and Plotly in Python
+  - Build geographic and comparative visualizations using Altair, GeoPandas. MatPlotLib, and Plotly in Python
 
 
 
