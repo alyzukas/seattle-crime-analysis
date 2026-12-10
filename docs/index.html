@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DATA 5310 Final Project: Crime Analysis at 3 Levels</title>
+  <title>DATA 5310 Final Project: Crime at Three Scales</title>
   <style>
     :root {
       --seattle: #253f66;   /* navy  */
@@ -18,7 +18,6 @@
     .sub { color: var(--muted); margin-top: 0; }
     a { color: #4c72b0; }
 
-   <!-- ================= SETUP (Don't Touch, edit text at the bottom) ================= -->
     /* header strip */
     .intro { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin: 12px 0 0; font-size: 0.95rem; }
     .pill { display: inline-block; padding: 2px 12px; border-radius: 999px; color: #fff; font-size: 0.85rem; font-weight: 600; }
@@ -79,19 +78,6 @@
     .more a { font-weight: 600; text-decoration: none; }
     .more a:hover { text-decoration: underline; }
 
-    /* design overview + per-section notes */
-    .overview { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin-top: 24px; }
-    .overview h2 { font-size: 1.2rem; margin: 0 0 8px; }
-    .overview p { margin: 0 0 10px; }
-    .overview ul { margin: 0 0 10px; padding-left: 20px; }
-    .overview li { margin-bottom: 4px; }
-    .overview p:last-child { margin-bottom: 0; }
-    .design-notes { border-top: 1px solid var(--line); padding: 14px 18px 16px; font-size: 0.92rem; }
-    .design-notes h4 { margin: 0 0 8px; font-size: 1rem; }
-    .design-notes ol { margin: 0; padding-left: 20px; }
-    .design-notes li { margin-bottom: 8px; }
-    .design-notes li:last-child { margin-bottom: 0; }
-
     footer { margin-top: 40px; font-size: 0.85rem; color: #777; }
   </style>
 </head>
@@ -102,30 +88,9 @@
   <div class="intro">
     <span>Crime from 2010 to 2024 at three scales:</span>
     <span><span class="pill seattle">Seattle</span> <span class="pill national">United States</span> <span class="pill world">World</span></span>
-    <br>
-    <span>View all project files on GitHub here:</span>
-    <a href="https://github.com/gpskentzos/DATA5310-FinalProject/">DATA5310-FinalProject</a>
+    <a href="https://github.com/gpskentzos/DATA5310-FinalProject/">Project files on GitHub &rarr;</a>
   </div>
-
-    <!-- ================= DESIGN OVERVIEW ================= -->
-  <section class="overview">
-    <h2>How We Chose Our Final Visualizations</h2>
-    <p>Our project asks the questions: 
-      <br><strong>How does Seattle's crime compare with similar U.S. cities and with other countries?</strong>
-      <br>
-      <br>
-      <p>We analyzed crime data at 3 levels: (city, national, global).</p>
-      <p>Every final chart uses the same visual rules, so a reader can move from one level to the next without learning a new design each time:</p>
-    <ul>
-      <li><strong>The focus unit is always red.</strong> Seattle is red in the national charts and the United States is red in the global charts. Peer cities and peer countries are blue, and everything else is gray, so the comparison group stays in the background.</li>
-      <li><strong>Rates instead of counts</strong> whenever places are compared. Crime is shown per 100,000 residents, so places of very different sizes can be compared fairly.</li>
-      <li><strong>Direct labels in place of legends</strong> wherever possible. Lines and points are named next to the data, so readers don't have to look back and forth to a legend.</li>
-      <li><strong>Titles state the takeaway.</strong> Each title says what the reader should notice, not just what the data is.</li>
-      <li><strong>Scales fit the data.</strong> When values are heavily skewed or span several orders of magnitude, we use log or square-root scales and label them on the axis.</li>
-    </ul>
-    <p>The Milestone 1 pages below show the earlier trials (default bar charts, unsorted orderings, raw counts, linear scales) that these final charts replaced. The notes under each panel explain the design choice behind each final chart.</p>
-  </section>
-
+  
   <!-- ================= MILESTONE 2 ================= -->
   <h2 class="milestone">Milestone 2: Final Visualizations</h2>
   <p class="sub">Select a chart to enlarge it. Code buttons open each notebook.</p>
