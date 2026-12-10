@@ -95,8 +95,9 @@
     <!-- ================= DESIGN OVERVIEW ================= -->
   <section class="overview">
     <h2>How We Chose Our Final Visualizations</h2>
-    <p>Our project asks one question: <strong>how does Seattle's crime compare with similar U.S. cities and with other countries?</strong>
-       We answer it at three scales (city, national, global). Every final chart uses the same visual rules, so a reader can move from one level to the next without learning a new design each time:</p>
+    <p>Our project asks the question: <strong>How does Seattle's crime compare with similar U.S. cities and with other countries?</strong>
+      <br>
+       We answer it by analyzing crime data at three levels (city, national, global). Every final chart uses the same visual rules, so a reader can move from one level to the next without learning a new design each time:</p>
     <ul>
       <li><strong>The focus unit is always red.</strong> Seattle is red in the national charts and the United States is red in the global charts. Peer cities and peer countries are blue, and everything else is gray, so the comparison group stays in the background.</li>
       <li><strong>Rates instead of counts</strong> whenever places are compared. Crime is shown per 100,000 residents, so places of very different sizes can be compared fairly.</li>
@@ -104,39 +105,67 @@
       <li><strong>Titles state the takeaway.</strong> Each title says what the reader should notice, not just what the data is.</li>
       <li><strong>Scales fit the data.</strong> When values are heavily skewed or span several orders of magnitude, we use log or square-root scales and label them on the axis.</li>
     </ul>
-    <p>The Milestone 1 pages below show the earlier trials (default bar charts, unsorted orderings, raw counts, linear scales) that these final charts replaced. The notes under each panel explain the design choice behind each final chart.</p>
+    <p>Please view the <strong>Milestone 1</strong> pages below to see the earlier trials that these final charts replaced.</p> 
+    <p>The notes under each panel explain the design choice behind each final chart.</p>
   </section>
   
   <!-- ================= MILESTONE 2 ================= -->
   <h2 class="milestone">Milestone 2: Final Visualizations</h2>
-  <p class="sub">Select a chart to enlarge it. Code buttons open each notebook.</p>
-
+  <p class="sub">Select a chart to enlarge it. Code buttons open each coding notebook.</p>
+<! ----- CITY LEVEL ---- >
   <div class="dashboard">
     <section class="panel seattle">
       <div class="panel-head">
-        <div><h3>Seattle</h3><span>City level · Seattle Police Department data</span></div>
+        <div><h3>Seattle</h3><span>City level &rarr; Seattle Police Department data</span></div>
         <div class="code-btns">
           <a class="code-btn" href="SeattleLineAndMap.html" target="_blank" rel="noopener">Line &amp; map code &rarr;</a>
           <a class="code-btn" href="SeattleScatter.html" target="_blank" rel="noopener">Scatter code &rarr;</a>
         </div>
       </div>
       <div class="gallery" data-folder="seattle"></div>
+      <div class="design-notes">
+        <h4>Design choices</h4>
+        <ol>
+          <li><strong>Violent crime by type and homicides over time.</strong> We stacked two line charts. The top one shows every violent offense type with its label at the line's end, and homicide is highlighted in red. Next to aggravated assault, homicide sits almost at zero, so its trend gets a second panel with its own y-axis. There the increase from 2010 to 2024 is easy to read. Point markers make each year's value easy to find, and the chart is interactive so readers can hover for exact counts.</li>
+          <li><strong>Crime rate by census block group.</strong> We joined SPD incidents to 2020 census block groups and mapped crime rate. A map fits because the question is <em>where</em> crime is concentrated, and block groups are small enough to show differences between neighborhoods. We used a single-hue sequential green scale so darker always means higher, and so the map doesn't use red, which marks the focus unit everywhere else.</li>
+          <li><strong>Poverty rate vs. crime rate.</strong> Each point is a block group, with a red fitted trend line. Both variables were heavily right-skewed, so most points piled up near zero. We put crime rate on a log scale and poverty rate on a square-root scale to spread them out and reveal the positive relationship. Open circles reduce overplotting.</li>
+        </ol>
+     </div>
     </section>
-
+<! ----- NATIONAL LEVELE ---- >
     <section class="panel national">
       <div class="panel-head">
-        <div><h3>United States</h3><span>National level · Seattle vs. its five most similar cities</span></div>
+        <div><h3>United States</h3><span>National level &rarr; Seattle vs. its five most similar cities</span></div>
         <a class="code-btn" href="national-analysis.html" target="_blank" rel="noopener">View code &rarr;</a>
       </div>
       <div class="gallery" data-folder="national"></div>
+      <div class="design-notes">
+        <h4>Design choices</h4>
+        <ol>
+          <li><strong>Seattle's five most similar U.S. cities.</strong> To pick fair comparisons, we z-scored five Census traits (population, median income, poverty rate, uninsured rate, median rent) for U.S. cities over 300,000 people. We then measured each city's distance from Seattle. A sorted dot plot fits a distance score better than bars do, because a bar's length from zero means nothing here. The five closest cities (our peers) are blue and the next five are gray, which shows who was chosen and how close the cutoff was.</li>
+          <li><strong>Property vs. violent crime across U.S. cities.</strong> In this scatter plot, every large city is a gray point, the peers are blue, and Seattle is red, all labeled directly. The dashed fit line shows the violent crime rate typical for a given property crime rate. Seattle falls below the line, so the plot shows in one view that Seattle's violent crime is lower than its property crime would predict.</li>
+          <li><strong>2024 peer ranking.</strong> These are two dot plots side by side for violent and property crime, each sorted from highest to lowest, with Seattle in red. Sorting makes Seattle's rank easy to read: mid-pack on violent crime, 2nd on property crime. Each panel has its own x-axis because property crime rates are several times larger. Dots keep the chart light and keep the focus on position.</li>
+          <li><strong>Trends for Seattle and its peers, 2010–2024.</strong> Paired line charts use a "highlight one, gray the rest" design. Seattle is a thick red line, and the peers are thin gray lines labeled at their ends. Seattle's path stands out without six competing colors, and the reader can still see that Denver and Oakland had a similar rise in violent crime after 2019.</li>
+          <li><strong>Peer comparison by crime type.</strong> This is a small multiple with one panel per offense (murder through vehicle theft). The cities are in the same order in every panel, and each panel has its own x-axis because rates vary widely by offense. A red dashed reference line at Seattle's value makes it easy to see in each panel whether a peer is above or below Seattle. That is how Seattle's top burglary rate stands out.</li>
+        </ol>
+     </div>
     </section>
-
+<! ----- GLOBAL LEVEL ---- >
     <section class="panel world">
       <div class="panel-head">
-        <div><h3>World</h3><span>Global level · U.S. vs. peer countries and world regions</span></div>
+        <div><h3>World</h3><span>Global level &rarr; U.S. vs. peer countries and world regions</span></div>
         <a class="code-btn" href="world.html" target="_blank" rel="noopener">View code &rarr;</a>
       </div>
       <div class="gallery" data-folder="world"></div>
+      <div class="design-notes">
+        <h4>Design choices</h4>
+        <ol>
+          <li><strong>U.S. vs. eight peer countries, by crime type.</strong> We made three sorted dot plots (homicide, robbery, burglary) using 2020–2024 averages from UNODC, with the U.S. in red and its label in red. Rates for the peer countries span more than an order of magnitude, so each x-axis is on a log scale. Showing all three crime types side by side shows that the U.S. stands out only on homicide. That is why the later global charts focus on homicide, which is also the crime that countries define most consistently.</li>
+          <li><strong>Homicide over time: U.S. vs. peer countries.</strong> This line chart uses a log y-axis, with the U.S. in red and the peers in muted blue, labeled directly. The large vertical gap between the U.S. and every peer is the main message, and the log scale keeps the low-rate peers from being squashed into one line at the bottom.</li>
+          <li><strong>Homicide vs. income and inequality.</strong> These are paired scatter plots of country averages for 2010–2024, with a dashed fit line showing the typical relationship. GDP per capita and homicide rate are on log scales because each spans several orders of magnitude. The U.S. is red, peers are blue, and other countries are gray. Both panels share the same y-axis, so the reader can compare where the U.S. falls on each: about four times the homicide level typical for its income, but close to typical for its inequality. The sample size (n) is shown on each panel because Gini data isn't available for every country.</li>
+          <li><strong>Homicide rate by world region.</strong> This chart uses the same log-scale line design as the peer trend chart, so the two can be read together. The world average is black, the regions are gray, and the U.S. is red. It shows that the U.S. was close to the world average and moved above it in 2020, which gives the context that Seattle sits within.</li>
+        </ol>
+      </div>
     </section>
   </div>
 
