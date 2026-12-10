@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DATA 5310 Final Project: Crime at Three Scales</title>
+  <title>DATA 5310 Final Project: Crime Analysis at 3 Levels</title>
   <style>
     :root {
       --seattle: #253f66;   /* navy  */
@@ -101,8 +101,24 @@
   <div class="intro">
     <span>Crime from 2010 to 2024 at three scales:</span>
     <span><span class="pill seattle">Seattle</span> <span class="pill national">United States</span> <span class="pill world">World</span></span>
-    <a href="https://github.com/gpskentzos/DATA5310-FinalProject/">Project files on GitHub &rarr;</a>
+    <br>
+    <a href="https://github.com/gpskentzos/DATA5310-FinalProject/">Project files on GitHub;</a>
   </div>
+
+    <!-- ================= DESIGN OVERVIEW ================= -->
+  <section class="overview">
+    <h2>How We Chose Our Final Visualizations</h2>
+    <p>Our project asks one question: <strong>how does Seattle's crime compare with similar U.S. cities and with other countries?</strong>
+       We answer it at three scales (city, national, global). Every final chart uses the same visual rules, so a reader can move from one level to the next without learning a new design each time:</p>
+    <ul>
+      <li><strong>The focus unit is always red.</strong> Seattle is red in the national charts and the United States is red in the global charts. Peer cities and peer countries are blue, and everything else is gray, so the comparison group stays in the background.</li>
+      <li><strong>Rates instead of counts</strong> whenever places are compared. Crime is shown per 100,000 residents, so places of very different sizes can be compared fairly.</li>
+      <li><strong>Direct labels in place of legends</strong> wherever possible. Lines and points are named next to the data, so readers don't have to look back and forth to a legend.</li>
+      <li><strong>Titles state the takeaway.</strong> Each title says what the reader should notice, not just what the data is.</li>
+      <li><strong>Scales fit the data.</strong> When values are heavily skewed or span several orders of magnitude, we use log or square-root scales and label them on the axis.</li>
+    </ul>
+    <p>The Milestone 1 pages below show the earlier trials (default bar charts, unsorted orderings, raw counts, linear scales) that these final charts replaced. The notes under each panel explain the design choice behind each final chart.</p>
+  </section>
 
 
   <!-- ================= MILESTONE 2 ================= -->
