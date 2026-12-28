@@ -48,7 +48,7 @@ seattle-crime-analysis/
 │   └── national-prep.ipynb                     # National Level Data Preparaton (Alyssa)
 │   └── national-eda.ipynb                      # National Level Data EDA (Alyssa)
 │   └── national-analysis.ipynb                 # Peer City Comparison and Final Visualizations (Alyssa)
-│   └── mp4-graphics.ipynb                      # MP4 Graphic build of Property Crime Analysis for Seattle vs Peers (Alyssa)
+│   └── mp4-graphics.ipynb                      # MP4 Property Crime Data Race for Seattle vs Peers (Alyssa)
 │   
 │  
 │
